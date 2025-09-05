@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童团组织架构</title>
+    <!-- 引入ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .intro {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .intro h2 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .intro p {
+            color: #666;
+        }
+        #main {
+            width: 100%;
+            height: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="intro">
+            <h2>儿童团组织架构</h2>
+            <p>本关系图展示了儿童团成员之间的关系。</p>
+            <p>使用指南：</p>
+            <ul>
+                <li>悬停在节点上：查看人物详细介绍</li>
+                <li>悬停在连线上：查看两个节点之间的关系</li>
+                <li>点击节点：高亮显示该节点及其相关连接</li>
+                <li>拖动节点：调整节点位置</li>
+                <li>滚轮缩放：放大或缩小整个关系图</li>
+            </ul>
+        </div>
+
+        <!-- 为ECharts准备一个具备大小的Dom -->
+        <div id="main"></div>
+    </div>
+
+    <script>
+        console.log('HTML文件已加载');
+        document.addEventListener('DOMContentLoaded', function() {
+            initChart();
+        });
+
+        function initChart() {
+            var chartDom = document.getElementById('main');
+            console.log('图表容器已获取:', chartDom);
+            
+            if (!chartDom) {
+                console.error('未找到图表容器');
+                return;
+            }
+
+            var myChart = echarts.init(chartDom);
+            console.log('ECharts实例已创建:', myChart);
+
+            if (!myChart) {
+                console.error('ECharts初始化失败');
+                return;
+            }
+
+            // 定义数据
+            const graph = {
+                categories: [
+                    { name: '中央领导', itemStyle: { color: '#FF6B6B' } },
+                    { name: '省级干部', itemStyle: { color: '#4ECDC4' } },
+                    { name: '县级干部', itemStyle: { color: '#45B7D1' } },
+                    { name: '区级干部', itemStyle: { color: '#96CEB4' } },
+                    { name: '区联队', itemStyle: { color: '#FFEAA7' } },
+                    { name: '大队中队', itemStyle: { color: '#DDA0DD' } },
+                    { name: '排级单位', itemStyle: { color: '#98D8C8' } },
+                    { name: '基层成员', itemStyle: { color: '#F7DC6F' } }
+                ],
+                nodes: [
+                    // 根据CSV数据动态生成节点
+                    { name: '胡耀邦', category: 0, symbolSize: 70, description: '少共苏区中央儿童局书记' },
+                    { name: '陈丕显', category: 0, symbolSize: 65, description: '少共苏区中央儿童团书记' },
+                    { name: '赖大超', category: 0, symbolSize: 65, description: '少共苏区中央儿童团书记' },
+                    { name: '李才莲', category: 1, symbolSize: 60, description: '江西省儿童局书记' },
+                    { name: '万庆兆', category: 1, symbolSize: 60, description: '鄂豫皖区大队长' },
+                    { name: '吴生发', category: 1, symbolSize: 60, description: '宣传组织负责人' },
+                    { name: '吴绪再', category: 1, symbolSize: 60, description: '组织委员' },
+                    { name: '曾凯春', category: 1, symbolSize: 60, description: '瑞金区负责人' },
+                    { name: '谢桂芝', category: 1, symbolSize: 60, description: '省级干部' },
+                    { name: '张绍连', category: 2, symbolSize: 58, description: '潜山县团长' },
+                    { name: '冯毅', category: 2, symbolSize: 58, description: '冯家屯团长' },
+                    { name: '温存志', category: 2, symbolSize: 58, description: '寿宁分队长' },
+                    { name: '李洪翔', category: 2, symbolSize: 58, description: '赤江县团员' },
+                    { name: '陈镜冰', category: 2, symbolSize: 58, description: '检阅工作负责人' },
+                    { name: '王昌期', category: 2, symbolSize: 58, description: '教育工作负责人' },
+                    { name: '冯光潮', category: 2, symbolSize: 58, description: '城市区负责人' },
+                    { name: '谢鸣凤', category: 2, symbolSize: 58, description: '兴国县负责人' },
+                    { name: '杨大忠', category: 2, symbolSize: 58, description: '永新县负责人' },
+                    { name: '刘道生', category: 2, symbolSize: 58, description: '湘赣边区负责人' },
+                    { name: '龚蛋仔', category: 3, symbolSize: 55, description: '秘密运输组' },
+                    { name: '吴桂成', category: 3, symbolSize: 55, description: '一中队长' },
+                    { name: '吴洽初', category: 3, symbolSize: 55, description: '二中队长' },
+                    { name: '黄琼', category: 3, symbolSize: 55, description: '列宁小学团组' },
+                    { name: '林志高', category: 3, symbolSize: 55, description: '轻骑队队长' },
+                    { name: '王联队', category: 4, symbolSize: 55, description: '区联队' },
+                    { name: '张联队', category: 4, symbolSize: 55, description: '区联队' },
+                    { name: '李联队', category: 4, symbolSize: 55, description: '区联队' },
+                    { name: '陈联队', category: 4, symbolSize: 55, description: '区联队' },
+                    { name: '钱副联队', category: 4, symbolSize: 55, description: '区联队副职' },
+                    { name: '孙副联队', category: 4, symbolSize: 55, description: '区联队副职' },
+                    { name: '周副联队', category: 4, symbolSize: 55, description: '区联队副职' },
+                    { name: '赵副联队', category: 4, symbolSize: 55, description: '区联队副职' },
+                    { name: '一大队', category: 5, symbolSize: 50, description: '大队' },
+                    { name: '二大队', category: 5, symbolSize: 50, description: '大队' },
+                    { name: '三大队', category: 5, symbolSize: 50, description: '大队' },
+                    { name: '四大队', category: 5, symbolSize: 50, description: '大队' },
+                    { name: '五大队', category: 5, symbolSize: 50, description: '大队' },
+                    { name: '一中队', category: 5, symbolSize: 50, description: '中队' },
+                    { name: '二中队', category: 5, symbolSize: 50, description: '中队' },
+                    { name: '三中队', category: 5, symbolSize: 50, description: '中队' },
+                    { name: '四中队', category: 5, symbolSize: 50, description: '中' },
+                    { name: '五中队', category: 5, symbolSize: 50, description: '中' },
+                    { name: '一排', category: 6, symbolSize: 45, description: '排' },
+                    { name: '二排', category: 6, symbolSize: 45, description: '排' },
+                    { name: '三排', category: 6, symbolSize: 45, description: '排' },
+                    { name: '四排', category: 6, symbolSize: 45, description: '排' },
+                    { name: '五排', category: 6, symbolSize: 45, description: '排' },
+                    { name: '六排', category: 6, symbolSize: 45, description: '排' },
+                    { name: '七排', category: 6, symbolSize: 45, description: '排' },
+                    { name: '八排', category: 6, symbolSize: 45, description: '排' },
+                    { name: '九排', category: 6, symbolSize: 45, description: '排' },
+                    { name: '十排', category: 6, symbolSize: 45, description: '排' },
+                    { name: '孙大勇', category: 7, symbolSize: 40, description: '站岗放哨组' },
+                    { name: '周小花', category: 7, symbolSize: 40, description: '宣传队队员' },
+                    { name: '吴小刚', category: 7, symbolSize: 40, description: '侦查组成员' },
+                    { name: '郑小红', category: 7, symbolSize: 40, description: '慰劳队队员' },
+                    { name: '王政柱', category: 7, symbolSize: 40, description: '鄂豫皖团员' },
+                    { name: '张红兵', category: 7, symbolSize: 40, description: '站岗模范' },
+                    { name: '李铁柱', category: 7, symbolSize: 40, description: '收集弹壳组' },
+                    { name: '陈小梅', category: 7, symbolSize: 40, description: '文艺骨干' },
+                    { name: '赵建国', category: 7, symbolSize: 40, description: '查路条组' },
+                    { name: '刘爱英', category: 7, symbolSize: 40, description: '学生代表' },
+                    { name: '林小星', category: 7, symbolSize: 40, description: '情报传递员' },
+                    { name: '黄小强', category: 7, symbolSize: 40, description: '识字班学员' },
+                    { name: '徐小燕', category: 7, symbolSize: 40, description: '俱乐部成员' },
+                    { name: '马小平', category: 7, symbolSize: 40, description: '游戏场管理员' },
+                    { name: '朱小林', category: 7, symbolSize: 40, description: '训练班学员' },
+                    { name: '胡小明', category: 7, symbolSize: 40, description: '模范团员' },
+                    { name: '高小华', category: 7, symbolSize: 40, description: '卫生检查员' },
+                    { name: '欧阳小雪', category: 7, symbolSize: 40, description: '新剧团演员' },
+                    { name: '龙小云', category: 7, symbolSize: 40, description: '体育运动组' },
+                    { name: '白小兰', category: 7, symbolSize: 40, description: '反帝小组成员' }
+                ],
+                links: [
+                    // 根据CSV数据生成关系
+                    { source: '胡耀邦', target: '陈丕显', event: '协作' },
+                    { source: '胡耀邦', target: '赖大超', event: '协作' },
+                    { source: '陈丕显', target: '赖大超', event: '协作' },
+                    { source: '胡耀邦', target: '李才莲', event: '直接领导' },
+                    { source: '胡耀邦', target: '吴绪再', event: '直接领导' },
+                    { source: '陈丕显', target: '万庆兆', event: '直接领导' },
+                    { source: '陈丕显', target: '谢桂芝', event: '直接领导' },
+                    { source: '赖大超', target: '吴生发', event: '直接领导' },
+                    { source: '赖大超', target: '曾凯春', event: '直接领导' },
+                    { source: '李才莲', target: '万庆兆', event: '工作协作' },
+                    { source: '吴生发', target: '吴绪再', event: '工作协作' },
+                    { source: '谢桂芝', target: '曾凯春', event: '竞赛关系' },
+                    { source: '万庆兆', target: '吴生发', event: '跨区协作' },
+                    { source: '吴绪再', target: '谢桂芝', event: '组织协调' },
+                    { source: '李才莲', target: '张绍连', event: '业务指导' },
+                    { source: '李才莲', target: '冯光潮', event: '业务指导' },
+                    { source: '万庆兆', target: '冯毅', event: '业务指导' },
+                    { source: '万庆兆', target: '谢鸣凤', event: '业务指导' },
+                    { source: '吴生发', target: '温存志', event: '业务指导' },
+                    { source: '吴生发', target: '杨大忠', event: '业务指导' },
+                    { source: '吴绪再', target: '李洪翔', event: '业务指导' },
+                    { source: '吴绪再', target: '刘道生', event: '业务指导' },
+                    { source: '曾凯春', target: '王昌期', event: '教育指导' },
+                    { source: '张绍连', target: '龚蛋仔', event: '组建' },
+                    { source: '冯毅', target: '吴桂成', event: '任命' },
+                    { source: '温存志', target: '吴洽初', event: '任命' },
+                    { source: '李洪翔', target: '黄琼', event: '培养' },
+                    { source: '陈镜冰', target: '林志高', event: '组建' },
+                    { source: '王昌期', target: '黄琼', event: '教育联络' },
+                    { source: '王昌期', target: '王联队', event: '直属领导' },
+                    { source: '冯光潮', target: '张联队', event: '直属领导' },
+                    { source: '谢鸣凤', target: '李联队', event: '直属领导' },
+                    { source: '杨大忠', target: '陈联队', event: '直属领导' },
+                    { source: '王昌期', target: '赵副联队', event: '副职任命' },
+                    { source: '冯光潮', target: '钱副联队', event: '副职任命' },
+                    { source: '谢鸣凤', target: '孙副联队', event: '副职任命' },
+                    { source: '杨大忠', target: '周副联队', event: '副职任命' },
+                    { source: '王联队', target: '赵副联队', event: '工作配合' },
+                    { source: '王联队', target: '一大队', event: '直属管辖' },
+                    { source: '王联队', target: '一中队', event: '直属管辖' },
+                    { source: '张联队', target: '二大队', event: '直属管辖' },
+                    { source: '张联队', target: '二中队', event: '直属管辖' },
+                    { source: '李联队', target: '三大队', event: '直属管辖' },
+                    { source: '李联队', target: '三中队', event: '直属管辖' },
+                    { source: '陈联队', target: '四大队', event: '直属管辖' },
+                    { source: '陈联队', target: '四中队', event: '直属管辖' },
+                    { source: '一大队', target: '一排', event: '直接管理' },
+                    { source: '二大队', target: '二排', event: '直接管理' },
+                    { source: '三大队', target: '三排', event: '直接管理' },
+                    { source: '四大队', target: '四排', event: '直接管理' },
+                    { source: '五大队', target: '五排', event: '直接管理' },
+                    { source: '一中队', target: '六排', event: '直接管理' },
+                    { source: '二中队', target: '七排', event: '直接管理' },
+                    { source: '三中队', target: '八排', event: '直接管理' },
+                    { source: '四中队', target: '九排', event: '直接管理' },
+                    { source: '五中队', target: '十排', event: '直接管理' },
+                    { source: '一排', target: '孙大勇', event: '成员' },
+                    { source: '一排', target: '周小花', event: '成员' },
+                    { source: '二排', target: '吴小刚', event: '成员' },
+                    { source: '二排', target: '郑小红', event: '成员' },
+                    { source: '三排', target: '王政柱', event: '成员' },
+                    { source: '三排', target: '张红兵', event: '成员' },
+                    { source: '四排', target: '李铁柱', event: '成员' },
+                    { source: '四排', target: '陈小梅', event: '成员' },
+                    { source: '五排', target: '赵建国', event: '成员' },
+                    { source: '五排', target: '刘爱英', event: '成员' },
+                    { source: '六排', target: '林小星', event: '成员' },
+                    { source: '六排', target: '黄小强', event: '成员' },
+                    { source: '七排', target: '徐小燕', event: '成员' },
+                    { source: '七排', target: '马小平', event: '成员' },
+                    { source: '八排', target: '朱小林', event: '成员' },
+                    { source: '八排', target: '胡小明', event: '成员' },
+                    { source: '九排', target: '高小华', event: '成员' },
+                    { source: '九排', target: '欧阳小雪', event: '成员' },
+                    { source: '十排', target: '龙小云', event: '成员' },
+                    { source: '十排', target: '白小兰', event: '成员' }
+                ]
+            };
+
+            // 设置配置项 - 使用force布局避免节点重叠
+            const option = {
+                tooltip: {
+                    trigger: 'item',
+                    triggerOn: 'mousemove',
+                    formatter: function(params) {
+                        if (params.dataType === 'node') {
+                            return params.data.name + '<br/>' + params.data.description;
+                        } else if (params.dataType === 'edge') {
+                            return params.data.source + ' → ' + params.data.target + '<br/>' + params.data.event;
+                        }
+                        return params.name;
+                    },
+                    // 调整提示框样式
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    borderColor: '#333',
+                    borderWidth: 1,
+                    padding: 10,
+                    textStyle: {
+                        fontSize: 14,
+                        lineHeight: 1.5,
+                        whiteSpace: 'normal'  // 允许文本自动换行
+                    },
+                    // 设置提示框宽度和最大高度
+                    width: 300,  // 固定宽度
+                    maxHeight: 400,
+                    // 配置提示框位置
+                    position: function(point, params, dom, rect, size) {
+                        // 居中显示
+                        const x = (size.viewSize[0] - size.contentSize[0]) / 2;
+                        const y = (size.viewSize[1] - size.contentSize[1]) / 2;
+                        return [x, y];
+                    }
+                },
+                legend: [
+                    {
+                        data: graph.categories.map(a => a.name)
+                    }
+                ],
+                series: [
+                    {
+                        name: '儿童团组织架构',
+                        type: 'graph',
+                        layout: 'force', // 使用力导向布局
+                        force: {
+                            repulsion: 800,
+                            edgeLength: 100
+                        },
+                        data: graph.nodes,
+                        links: graph.links,
+                        categories: graph.categories,
+                        roam: true,
+                        label: {
+                            show: true,
+                            position: 'right',
+                            formatter: '{b}'
+                        },
+                        labelLayout: {
+                            hideOverlap: true
+                        },
+                        scaleLimit: {
+                            min: 0.4,
+                            max: 2
+                        },
+                        lineStyle: {
+                            color: 'source',
+                            curveness: 0.3
+                        },
+                        emphasis: {
+                            focus: 'adjacency',
+                            lineStyle: {
+                                width: 5
+                            }
+                        }
+                    }
+                ]
+            };
+
+            console.log('图表配置项:', option);
+            myChart.setOption(option);
+            console.log('图表已设置配置项');
+
+            // 响应窗口大小变化
+            window.addEventListener('resize', function() {
+                myChart.resize();
+                console.log('图表已调整大小');
+            });
+        }
+    </script>
+</body>
+</html>

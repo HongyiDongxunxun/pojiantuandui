@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>苏区共产主义儿童团组织关系图</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#8B0000',
+            secondary: '#D2B48C',
+            neutral: '#F5F5DC',
+            accent: '#CD853F',
+            dark: '#3C2A21'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .graph-container {
+        height: 600px;
+        width: 100%;
+      }
+      .card-shadow {
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+      .text-shadow {
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+      }
+    }
+  </style>
+</head>
+<body class="bg-neutral text-dark min-h-screen flex flex-col">
+  <!-- 顶部导航 -->
+  <header class="bg-primary text-white shadow-md">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <i class="fa fa-university text-2xl"></i>
+        <h1 class="text-xl md:text-2xl font-bold text-shadow">苏区共产主义儿童团组织关系可视化</h1>
+      </div>
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="#" class="hover:text-secondary transition-colors duration-300 flex items-center">
+          <i class="fa fa-home mr-1"></i> 首页
+        </a>
+        <a href="#" class="hover:text-secondary transition-colors duration-300 flex items-center">
+          <i class="fa fa-info-circle mr-1"></i> 关于
+        </a>
+        <a href="#" class="hover:text-secondary transition-colors duration-300 flex items-center">
+          <i class="fa fa-book mr-1"></i> 历史资料
+        </a>
+      </div>
+      <button class="md:hidden text-white text-xl">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </header>
+ 
+  <!-- 主要内容区 -->
+  <main class="flex-grow container mx-auto px-4 py-6">
+    <div class="mb-6 bg-white rounded-lg p-4 card-shadow">
+      <h2 class="text-xl font-bold text-primary mb-2">苏区共产主义儿童团简介</h2>
+      <p class="text-gray-700 leading-relaxed">
+        苏区共产主义儿童团是土地革命战争时期，在中国共产党领导的革命根据地内建立的少年儿童组织，是共青团的后备力量。儿童团的任务是学习共产主义，宣传抗日，动员儿童参加力所能及的革命工作，为革命事业培养了大批优秀接班人。
+      </p>
+    </div>
+    
+    <div class="bg-white rounded-lg p-4 card-shadow mb-6">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+        <div>
+          <h2 class="text-xl font-bold text-primary mb-1">组织关系网络图</h2>
+          <p class="text-gray-600 text-sm">展示苏区共产 ingred 儿童团的组织结构和主要人物关系</p>
+        </div>
+        <div class="mt-3 md:mt-0 flex space-x-3">
+          <button id="zoomIn" class="bg-primary hover:bg-primary/90 text-white px-3 py-1 rounded transition-colors duration-300 flex items-center">
+            <i class="fa fa-search-plus mr-1"></i> 放大
+          </button>
+          <button id="zoomOut" class="bg-primary hover:bg-primary/90 text-white px-3 py-1 rounded transition-colors duration-300 flex items-center">
+            <i class="fa fa-search-minus mr-1"></i> 缩小
+          </button>
+          <button id="resetView" class="bg-primary hover:bg-primary/90 text-white px-3 py-1 rounded transition-colors duration-300 flex items-center">
+            <i class="fa fa-refresh mr-1"></i> 重置
+          </button>
+        </div>
+      </div>
+      <!-- 图表容器 -->
+      <div id="chart-container" class="graph-container w-full rounded-lg border border-gray-200"></div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-lg p-4 card-shadow">
+        <h2 class="text-xl font-bold text-primary mb-3">组织角色说明</h2>
+        <ul class="space-y-2 text-gray-700">
+          <li class="flex items-start">
+            <span class="inline-block w-3 h-3 rounded-full bg-red-500 mr-2 mt-1.5"></span>
+            <span><strong>中央儿童局</strong>：负责全国儿童团工作</span>
+          </li>
+          <li class="flex items-start">
+            <span class="inline-block w-3 h-3 rounded-full bg-blue-500 mr-2 mt-1.5"></span>
+            <span><strong>省级干部</strong>：负责各省儿童团工作</span>
+          </li>
+          <li class="flex items-start">
+            <span class="inline-block w-3 h-3 rounded-full bg-green-500 mr-2 mt-1.5"></span>
+            <span><strong>县级干部</strong>：负责各县儿童团工作</span>
+          </li>
+          <li class="flex items-start">
+            <span class="inline-block w-3 h-3 rounded-full bg-yellow-500 mr-2 mt-1.5"></span>
+            <span><strong>特设机构</strong>：负责专项工作</span>
+          </li>
+          <li class="flex items-start">
+            <span class="inline-block w-3 h-3 rounded-full bg-purple-500 mr-2 mt-1.5"></span>
+            <span><strong>儿童团员</strong>：基层成员</span>
+          </li>
+        </ul>
+      </div>
+      
+      <div class="bg-white rounded-lg p-4 card-shadow">
+        <h2 class="text-xl font-bold text-primary mb-3">互动指南</h2>
+        <ul class="space-y-2 text-gray-700">
+          <li class="flex items-start">
+            <i class="fa fa-arrows-alt text-primary mr=2 mt=1"></i>
+            <span>拖动鼠标可以平移视图</span>
+          </li>
+          <li class="flex items-start">
+            <i class="fa fa-search-plus text-primary mr=2 mt=1"></i>
+            <span>鼠标滚轮可以缩放视图</span>
+          </li>
+          <li class="flex items-start">
+            <i class="fa fa-mouse-pointer text-primary mr=2 mt=1"></i>
+            <span>点击节点可以查看详细信息</span>
+          </li>
+          <li class="flex items-start">
+            <i class="fa fa-hand-pointer-o text-primary mr=2 mt=1"></i>
+            <span>悬停在节点或边上可以查看关系详情</span>
+          </li>
+          <li class="flex items-start">
+            <i class="fa fa-filter text-primary mr=2 mt=1"></i>
+            <span>点击图例可以显示/隐藏特定角色的成员</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+ 
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white mt-8">
+    <div class="container mx-auto px-4 py-6">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <p class="text-sm text-gray-400">© 2025 苏区历史研究中心. 保留所有权利.</p>
+        </div>
+        <div class="flex space-x-4">
+          <a href="#" class="text-gray-400 hover:text-white transition-colors duration=300">
+            <i class="fa fa-weibo text-xl"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors duration=300">
+            <i class="fa fa-wechat text-xl"></i>
+          </a>
+          <a href="#" class="text-gray-400 hover:text-white transition-colors duration=300">
+            <i class="fa fa-github text-xl"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 模拟数据加载
+    document.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        // 初始化ECharts实例
+        const chartContainer = document.getElementById('chart-container');
+        const myChart = echarts.init(chartContainer);
+        
+        // 图表数据
+        const graph = {
+          categories: [
+            {name: '中央儿童局', itemStyle: {color: '#ff4d4f'}},
+            {name: '省级干部', itemStyle: {color: '#40a9ff'}},
+            {name: '县级干部', itemStyle: {color: '#73d13d'}},
+            {name: '特设机构', itemStyle: {color: '#ffa940'}},
+            {name: '区联队', itemStyle: {color: '#9254de'}},
+            {name: '大队/中队', itemStyle: {color: '#36cfc9'}},
+            {name: '小队/排', itemStyle: {color: '#fadb14'}},
+            {name: '儿童团员', itemStyle: {color: '#ff7a45'}}
+          ],
+
+          nodes: [
+            // 1.中央儿童局 (3人)
+            {name: '胡耀邦', category: 0, symbolSize: 70, x: 300, y: 50, desc: '少共苏区中央儿童局书记'},
+            {name: '陈丕显', category: 0, symbolSize: 65, x: 200, y: 50, desc: '少共苏区中央儿童团书记'},
+            {name: '赖大超', category: 0, symbolSize: 65, x: 400, y: 50, desc: '少共苏区中央儿童团书记'},
+
+            // 2.省级干部 (7人)
+            {name: '李才莲', category: 1, symbolSize: 60, x: 100, y: 120, desc: '江西省儿童局书记'},
+            {name: '万庆兆', category: 1, symbolSize: 60, x: 200, y: 120, desc: '鄂豫皖区大队长'},
+            {name: '吴生发', category: 1, symbolSize: 60, x: 300, y: 120, desc: '宣传组织负责人'},
+            {name: '吴绪再', category: 1, symbolSize: 60, x: 400, y: 120, desc: '组织委员'},
+            {name: '曾凯春', category: 1, symbolSize: 60, x: 600, y: 120, desc: '瑞金区负责人'},
+            {name: '谢桂芝', category: 1, symbolSize: 60, x: 700, y: 120, desc: '省级干部'},
+
+            // 3.县级干部 (11人)
+            {name: '张绍连', category: 2, symbolSize: 58, x: 50, y: 200, desc: '潜山县团长'},
+            {name: '冯毅', category: 2, symbolSize: 58, x: 150, y: 200, desc: '冯家屯团长'},
+            {name: '温存志', category: 2, symbolSize: 58, x: 250, y: 200, desc: '寿宁分队长'},
+            {name: '李洪翔', category: 2, symbolSize: 58, x: 350, y: 200, desc: '赤江县团员'},
+            {name: '陈镜冰', category: 2, symbolSize: 58, x: 450, y: 200, desc: '检阅工作负责人'},
+            {name: '王昌期', category: 2, symbolSize: 58, x: 550, y: 200, desc: '教育工作负责人'},
+            {name: '冯光潮', category: 2, symbolSize: 58, x: 650, y: 200, desc: '城市区负责人'},
+            {name: '谢鸣凤', category: 2, symbolSize: 58, x: 50, y: 250, desc: '兴国县负责人'},
+            {name: '杨大忠', category: 2, symbolSize: 58, x: 150, y: 250, desc: '永新县负责人'},
+            {name: '刘道生', category: 2, symbolSize: 58, x: 250, y: 250, desc: '湘赣边区负责人'},
+
+            // 4.特设机构 (5人)
+            {name: '龚蛋仔', category: 3, symbolSize: 55, x: 350, y: 250, desc: '秘密运输组'},
+            {name: '吴桂成', category: 3, symbolSize: 55, x: 450, y: 250, desc: '一中队长'},
+            {name: '吴洽初', category: 3, symbolSize: 55, x: 550, y: 250, desc: '二中队长'},
+            {name: '黄琼', category: 3, symbolSize: 55, x: 650, y: 250, desc: '列宁小学团组'},
+            {name: '林志高', category: 3, symbolSize: 55, x: 750, y: 250, desc: '轻骑队队长'},
+
+            // 5.区联队 (8个)
+            {name: '王联队', category: 4, symbolSize: 55, x: 50, y: 350, desc: '区联队'},
+            {name: '张联队', category: 4, symbolSize: 55, x: 150, y: 350, desc: '区联队'},
+            {name: '李联队', category: 4, symbolSize: 55, x: 250, y: 350, desc: '区联队'},
+            {name: '陈联队', category: 4, symbolSize: 55, x: 350, y: 350, desc: '区联队'},
+            {name: '钱副联队', category: 4, symbolSize: 55, x: 450, y: 350, desc: '区联队副职'},
+            {name: '孙副联队', category: 4, symbolSize: 55, x: 550, y: 350, desc: '区联队副职'},
+            {name: '周副联队', category: 4, symbolSize: 55, x: 650, y: 350, desc: '区联队副职'},
+            {name: '赵副联队', category: 4, symbolSize: 55, x: 750, y: 350, desc: '区联队副职'},
+
+            // 6.大队/中队 (10个)
+            {name: '一大队', category: 5, symbolSize: 50, x: 50, y: 450, desc: '大队'},
+            {name: '二大队', category: 5, symbolSize: 50, x: 150, y: 450, desc: '大队'},
+            {name: '三大队', category: 5, symbolSize: 50, x: 250, y: 450, desc: '大队'},
+            {name: '四大队', category: 5, symbolSize: 50, x: 350, y: 450, desc: '大队'},
+            {name: '五大队', category: 5, symbolSize: 50, x: 450, y: 450, desc: '大队'},
+            {name: '一中队', category: 5, symbolSize: 50, x: 550, y: 450, desc: '中队'},
+            {name: '二中队', category: 5, symbolSize: 50, x: 650, y: 450, desc: '中队'},
+            {name: '三中队', category: 5, symbolSize: 50, x: 750, y: 450, desc: '中队'},
+            {name: '四中队', category: 5, symbolSize: 50, x: 850, y: 450, desc: '中队'},
+            {name: '五中队', category: 5, symbolSize: 50, x: 950, y: 450, desc: '中队'},
+
+            // 7.小队/排 (10个)
+            {name: '一排', category: 6, symbolSize: 45, x: 50, y: 520, desc: '排'},
+            {name: '二排', category: 6, symbolSize: 45, x: 150, y: 520, desc: '排'},
+            {name: '三排', category: 6, symbolSize: 45, x: 250, y: 520, desc: '排'},
+            {name: '四排', category: 6, symbolSize: 45, x: 350, y: 520, desc: '排'},
+            {name: '五排', category: 6, symbolSize: 45, x: 450, y: 520, desc: '排'},
+            {name: '六排', category: 6, symbolSize: 45, x: 550, y: 520, desc: '排'},
+            {name: '七排', category: 6, symbolSize: 45, x: 650, y: 520, desc: '排'},
+            {name: '八排', category: 6, symbolSize: 45, x: 750, y: 520, desc: '排'},
+            {name: '九排', category: 6, symbolSize: 45, x: 850, y: 520, desc: '排'},
+            {name: '十排', category: 6, symbolSize: 45, x: 950, y: 520, desc: '排'},
+
+            // 8.基层儿童团员 (20人)
+            {name: '孙大勇', category: 7, symbolSize: 40, x: 50, y: 570, desc: '站岗放哨组'},
+            {name: '周小花', category: 7, symbolSize: 40, x: 150, y: 570, desc: '宣传队队员'},
+            {name: '吴小刚', category: 7, symbolSize: 40, x: 250, y: 570, desc: '侦查组成员'},
+            {name: '郑小红', category: 7, symbolSize: 40, x: 350, y: 570, desc: '慰劳队队员'},
+            {name: '王政柱', category: 7, symbolSize: 40, x: 450, y: 570, desc: '鄂豫皖团员'},
+            {name: '张红兵', category: 7, symbolSize: 40, x: 550, y: 570, desc: '站岗模范'},
+            {name: '李铁柱', category: 7, symbolSize: 40, x: 650, y: 570, desc: '收集弹壳组'},
+            {name: '陈小梅', category: 7, symbolSize: 40, x: 750, y: 570, desc: '文艺骨干'},
+            {name: '赵建国', category: 7, symbolSize: 40, x: 850, y: 570, desc: '查路条组'},
+            {name: '刘爱英', category: 7, symbolSize: 40, x: 950, y: 570, desc: '学生代表'},
+            {name: '林小星', category: 7, symbolSize: 40, x: 50, y: 620, desc: '情报传递员'},
+            {name: '黄小强', category: 7, symbolSize: 40, x: 150, y: 620, desc: '识字班学员'},
+            {name: '徐小燕', category: 7, symbolSize: 40, x: 250, y: 620, desc: '俱乐部成员'},
+            {name: '马小平', category: 7, symbolSize: 40, x: 350, y: 620, desc: '游戏场管理员'},
+            {name: '朱小林', category: 7, symbolSize: 40, x: 450, y: 620, desc: '训练班学员'},
+            {name: '胡小明', category: 7, symbolSize: 40, x: 550, y: 620, desc: '模范团员'},
+            {name: '高小华', category: 7, symbolSize: 40, x: 650, y: 620, desc: '卫生检查员'},
+            {name: '欧阳小雪', category: 7, symbolSize: 40, x: 750, y: 620, desc: '新剧团演员'},
+            {name: '龙小云', category: 7, symbolSize: 40, x: 850, y: 620, desc: '体育运动组'},
+            {name: '白小兰', category: 7, symbolSize: 40, x: 950, y: 620, desc: '反帝小组成员'}
+          ],
+
+          links: [
+            // 1.中央儿童局内部关系（完整）
+            {source: '胡耀邦', target: '陈丕显', value: '协作', lineStyle: {width: 3}},
+            {source: '胡耀邦', target: '赖大超', value: '协作', lineStyle: {width: 3}},
+            {source: '陈丕显', target: '赖大超', value: '协作', lineStyle: {width: 3}},
+
+            // 2.中央到省级领导（所有省级干部）
+            {source: '胡耀邦', target: '李才莲', value: '直接领导', lineStyle: {width: 3}},
+            {source: '胡耀邦', target: '吴绪再', value: '直接领导', lineStyle: {width: 3}},
+            {source: '陈丕显', target: '万庆兆', value: '直接领导', lineStyle: {width: 3}},
+            {source: '陈丕显', target: '谢桂芝', value: '直接领导', lineStyle: {width: 3}},
+            {source: '赖大超', target: '吴生发', value: '直接领导', lineStyle: {width: 3}},
+            {source: '赖大超', target: '曾凯春', value: '直接领导', lineStyle: {width: 3}},
+
+            // 3.省级协作关系（补全协作网络）
+            {source: '李才莲', target: '万庆兆', value: '工作协作', lineStyle: {width: 2, curveness: 0.2}},
+            {source: '吴生发', target: '吴绪再', value: '工作协作', lineStyle: {width: 2, curveness: 0.2}},
+            {source: '谢桂芝', target: '曾凯春', value: '竞赛关系', lineStyle: {width: 2, type: 'dashed'}},
+            {source: '万庆兆', target: '吴生发', value: '跨区协作', lineStyle: {width: 2}},
+            {source: '吴绪再', target: '谢桂芝', value: '组织协调', lineStyle: {width: 2}},
+
+            // 4.省级到县级指导（全部县级干部）
+            // 李才莲分管
+            {source: '李才莲', target: '张绍连', value: '业务指导', lineStyle: {width: 2}},
+            {source: '李才莲', target: '冯光潮', value: '业务指导', lineStyle: {width: 2}},
+            // 万庆兆分管
+            {source: '万庆兆', target: '冯毅', value: '业务指导', lineStyle: {width: 2}},
+            {source: '万庆兆', target: '谢鸣凤', value: '业务指导', lineStyle: {width: 2}},
+            // 吴生发分管
+            {source: '吴生发', target: '温存志', value: '业务指导', lineStyle: {width: 2}},
+            {source: '吴生发', target: '杨大忠', value: '业务指导', lineStyle: {width: 2}},
+            // 吴绪再分管
+            {source: '吴绪再', target: '李洪翔', value: '业务指导', lineStyle: {width: 2}},
+            {source: '吴绪再', target: '刘道生', value: '业务指导', lineStyle: {width: 2}},
+            // 曾凯春分管
+            {source: '曾凯春', target: '王昌期', value: '教育指导', lineStyle: {width: 2, type: 'dotted'}},
+
+            // 5.县级到特设机构（全部特设机构）
+            {source: '张绍连', target: '龚蛋仔', value: '组建', lineStyle: {width: 1.5}},
+            {source: '冯毅', target: '吴桂成', value: '任命', lineStyle: {width: 1.5}},
+            {source: '温存志', target: '吴洽初', value: '任命', lineStyle: {width: 1.5}},
+            {source: '李洪翔', target: '黄琼', value: '培养', lineStyle: {width: 1.5}},
+            {source: '陈镜冰', target: '林志高', value: '组建', lineStyle: {width: 1.5}},
+            {source: '王昌期', target: '黄琼', value: '教育联络', lineStyle: {width: 1, curveness: 0.3}},
+
+            // 6.县级到区联队（全部区联队正副职）
+            // 正职关系
+            {source: '王昌期', target: '王联队', value: '直属领导', lineStyle: {width: 2}},
+            {source: '冯光潮', target: '张联队', value: '直属领导', lineStyle: {width: 2}},
+            {source: '谢鸣凤', target: '李联队', value: '直属领导', lineStyle: {width: 2}},
+            {source: '杨大忠', target: '陈联队', value: '直属领导', lineStyle: {width: 2}},
+            // 副职关系
+            {source: '王昌期', target: '赵副联队', value: '副职任命', lineStyle: {width: 1, type: 'dashed'}},
+            {source: '冯光潮', target: '钱副联队', value: '副职任命', lineStyle: {width: 1, type: 'dashed'}},
+            {source: '谢鸣凤', target: '孙副联队', value: '副职任命', lineStyle: {width: 1, type: 'dashed'}},
+            {source: '杨大忠', target: '周副联队', value: '副职任命', lineStyle: {width: 1, type: 'dashed'}},
+            // 工作配合
+            {source: '王联队', target: '赵副联队', value: '工作配合', lineStyle: {width: 1, curveness: 0.1}},
+
+            // 7.区联队到大队/中队（完整映射）
+            // 第一区联队管辖
+            {source: '王联队', target: '一大队', value: '直属管辖', lineStyle: {width: 1.5}},
+            {source: '王联队', target: '一中队', value: '直属管辖', lineStyle: {width: 1.5}},
+            // 第二区联队管辖
+            {source: '张联队', target: '二大队', value: '直属管辖', lineStyle: {width: 1.5}},
+            {source: '张联队', target: '二中队', value: '直属管辖', lineStyle: {width: 1.5}},
+            // 第三区联队管辖
+            {source: '李联队', target: '三大队', value: '直属管辖', lineStyle: {width: 1.5}},
+            {source: '李联队', target: '三中队', value: '直属管辖', lineStyle: {width: 1.5}},
+            // 第四区联队管辖
+            {source: '陈联队', target: '四大队', value: '直属管辖', lineStyle: {width: 1.5}},
+            {source: '陈联队', target: '四中队', value: '直属管辖', lineStyle: {width: 1.5}},
+
+            // 8.大队/中队到小队/排（完整层级）
+            // 大队分管
+            {source: '一大队', target: '一排', value: '直接管理', lineStyle: {width: 1}},
+            {source: '二大队', target: '二排', value: '直接管理', lineStyle: {width: 1}},
+            {source: '三大队', target: '三排', value: '直接管理', lineStyle: {width: 1}},
+            {source: '四大队', target: '四排', value: '直接管理', lineStyle: {width: 1}},
+            {source: '五大队', target: '五排', value: '直接管理', lineStyle: {width: 1}},
+            // 中队分管
+            {source: '一中队', target: '六排', value: '直接管理', lineStyle: {width: 1}},
+            {source: '二中队', target: '七排', value: '直接管理', lineStyle: {width: 1}},
+            {source: '三中队', target: '八排', value: '直接管理', lineStyle: {width: 1}},
+            {source: '四中队', target: '九排', value: '直接管理', lineStyle: {width: 1}},
+            {source: '五中队', target: '十排', value: '直接管理', lineStyle: {width: 1}},
+
+            // 9.小队/排到基层团员（典型关系）
+            // 前10个团员（1-10号）
+            {source: '一排', target: '孙大勇', value: '成员', lineStyle: {width: 0.8}},
+            {source: '一排', target: '周小花', value: '成员', lineStyle: {width: 0.8}},
+            {source: '二排', target: '吴小刚', value: '成员', lineStyle: {width: 0.8}},
+            {source: '二排', target: '郑小红', value: '成员', lineStyle: {width: 0.8}},
+            {source: '三排', target: '王政柱', value: '成员', lineStyle: {width: 0.8}},
+            {source: '三排', target: '张红兵', value: '成员', lineStyle: {width: 0.8}},
+            {source: '四排', target: '李铁柱', value: '成员', lineStyle: {width: 0.8}},
+            {source: '四排', target: '陈小梅', value: '成员', lineStyle: {width: 0.8}},
+            {source: '五排', target: '赵建国', value: '成员', lineStyle: {width: 0.8}},
+            {source: '五排', target: '刘爱英', value: '成员', lineStyle: {width: 0.8}},
+            // 后10个团员（11-20号）
+            {source: '六排', target: '林小星', value: '成员', lineStyle: {width: 0.8}},
+            {source: '六排', target: '黄小强', value: '成员', lineStyle: {width: 0.8}},
+            {source: '七排', target: '徐小燕', value: '成员', lineStyle: {width: 0.8}},
+            {source: '七排', target: '马小平', value: '成员', lineStyle: {width: 0.8}},
+            {source: '八排', target: '朱小林', value: '成员', lineStyle: {width: 0.8}},
+            {source: '八排', target: '胡小明', value: '成员', lineStyle: {width: 0.8}},
+            {source: '九排', target: '高小华', value: '成员', lineStyle: {width: 0.8}},
+            {source: '九排', target: '欧阳小雪', value: '成员', lineStyle: {width: 0.8}},
+            {source: '十排', target: '龙小云', value: '成员', lineStyle: {width: 0.8}},
+            {source: '十排', target: '白小兰', value: '成员', lineStyle: {width: 0.8}}
+          ]
+        };
+ 
+        // 图表配置
+        const option = {
+          title: {
+            text: ''
+
+          },
+          tooltip: {
+            formatter: function(params) {
+              if (params.dataType === 'node') {
+                return `${params.name}<br/>${params.data.desc}`;
+              } else if (params.dataType === 'edge') {
+                return `${params.data.source} → ${params.data.target}<br/>${params.data.value}`;
+              }
+              return params.name;
+            }
+          },
+          legend: [{
+            data: graph.categories.map(a => a.name)
+          }],
+          series: [{
+            type: 'graph',
+            layout: 'none',
+            data: graph.nodes,
+            links: graph.links,
+            categories: graph.categories,
+            roam: true,
+            label: {
+              show: true
+            },
+            lineStyle: {
+              color: 'source',
+              curveness: 0
+            },
+            emphasis: {
+              focus: 'adjacency',
+              lineStyle: {
+                width: 10
+              }
+            }
+          }]
+        };
+        
+        // 设置图表选项
+        myChart.setOption(option);
+        
+        // 绑定按钮事件
+        document.getElementById('zoomIn').addEventListener('click', function() {
+          myChart.dispatchAction({
+            type: 'dataZoom',
+            zoom: 1.1
+          });
+        });
+        
+        document.getElementById('zoomOut').addEventListener('click', function() {
+          myChart.dispatchAction({
+            type: 'dataZoom',
+            zoom: 0.9
+          });
+        });
+        
+        document.getElementById('resetView').addEventListener('click', function() {
+          myChart.dispatchAction({
+            type: 'restore'
+          });
+        });
+        
+        // 监听窗口大小变化，调整图表大小
+        window.addEventListener('resize', function() {
+          myChart.resize();
+        });
+      }, 1000); // 模拟1秒的数据加载时间
+    });
+  </script>
+</body>
+</html>

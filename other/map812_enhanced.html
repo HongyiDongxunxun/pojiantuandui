@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金陵孤儿义勇军关系图</title>
+    <!-- 引入ECharts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .intro {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .intro h2 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .intro p {
+            color: #666;
+        }
+        #main {
+            width: 100%;
+            height: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="intro">
+            <h2>金陵孤儿义勇军历史背景介绍</h2>
+            <p>金陵孤儿义勇军是抗日战争时期（1937-1945）活跃在南京地区的一支特殊抗日武装力量。其成员大多是在南京大屠杀中失去父母和亲人的青少年，年龄最小的仅12岁，最大的不过20岁。</p>
+            <p>这些孤儿在民族危亡之际，没有选择沉默，而是自发组织起来，拿起武器反抗日本侵略者。他们利用对南京地形的熟悉，开展游击战争，破坏日军补给线，收集情报，营救被捕的抗日志士，为抗日战争的胜利做出了重要贡献。</p>
+            <p>本关系图展示了义勇军主要成员之间的关系、他们的活动地点以及相互之间的联系。图中包含五种类型的节点：</p>
+            <ul>
+                <li><strong>领导者</strong>（黄色）：义勇军的核心指挥人员</li>
+                <li><strong>骨干成员</strong>（蓝色）：负责具体作战、情报和后勤工作的核心成员</li>
+                <li><strong>普通成员</strong>（绿色）：参与各项行动的基层队员</li>
+                <li><strong>支援者</strong>（紫色）：为义勇军提供各种支持的各界人士</li>
+                <li><strong>活动地点</strong>（红色）：义勇军主要活动和战斗的地点</li>
+            </ul>
+            <p>使用指南：</p>
+            <ul>
+                <li>悬停在节点上：查看人物或地点的详细介绍</li>
+                <li>悬停在连线上：查看两个节点之间的关系和历史事件</li>
+                <li>点击节点：高亮显示该节点及其相关连接</li>
+                <li>拖动节点：调整节点位置</li>
+                <li>滚轮缩放：放大或缩小整个关系图</li>
+            </ul>
+        </div>
+
+        <!-- 为ECharts准备一个具备大小的Dom -->
+        <div id="main"></div>
+    </div>
+
+    <script>
+        console.log('HTML文件已加载');
+        document.addEventListener('DOMContentLoaded', function() {
+            initChart();
+        });
+
+        function initChart() {
+            var chartDom = document.getElementById('main');
+            console.log('图表容器已获取:', chartDom);
+            
+            if (!chartDom) {
+                console.error('未找到图表容器');
+                return;
+            }
+
+            var myChart = echarts.init(chartDom);
+            console.log('ECharts实例已创建:', myChart);
+
+            if (!myChart) {
+                console.error('ECharts初始化失败');
+                return;
+            }
+
+            // 定义数据
+            // 定义数据
+const graph = {
+    categories: [
+        { name: '领导者' },
+        { name: '骨干成员' },
+        { name: '普通成员' },
+        { name: '支援者' },
+        { name: '活动地点' }
+    ],
+    nodes: [
+        { name: '李秀文', category: 0, symbolSize: 40, description: '晓庄师范教师，兼任嘉善寺孤儿院文化教员，金陵孤儿义勇军创始人。曾留学日本，精通日语与教育，擅长用"识字杀敌"模式训练孤儿，1937年带领孤儿突围后发起组建武装。' },
+        { name: '王勇', category: 1, symbolSize: 30, description: '原国民革命军第88师机枪连排长，淞沪会战突围后滞留南京。实战经验丰富，负责义勇军战术训练，擅长巷战与游击战术，曾带侦察班摸清日军军火库位置。' },
+        { name: '钟华', category: 0, symbolSize: 40, description: '嘉善寺孤儿，义勇军班长（17岁），绘制紫金山周边军事地图，组织孤儿偷取日军弹药，1939年率队死守小红山弹药库，最终与敌同归于尽。' },
+        { name: '陈明', category: 1, symbolSize: 30, description: '原报社记者，南京沦陷后加入义勇军，负责情报工作。利用曾采访日军的身份获取布防信息，在玄武湖周边建立12个秘密联络点。' },
+        { name: '赵小红', category: 1, symbolSize: 30, description: '嘉善寺孤儿（16岁），义勇军后勤负责人。熟悉南京城郊野菜与水源分布，带领女队员制作土炸药，曾伪装成乞丐混入日军营地运输药品。' },
+        { name: '雷岳', category: 1, symbolSize: 30, description: '义勇军副班长（16岁），钟华的副手。擅长攀爬与爆破，1939年小红山战役中拉响炸药与日伪军同归于尽，牺牲时紧抱《正气歌》拓片。' },
+        { name: '金沙子', category: 2, symbolSize: 20, description: '嘉善寺孤儿（13岁），因身材瘦小负责潜入侦查。发现日军北固山仓库下的古墓道，为运输武器提供关键路线，曾在树上潜伏8小时监视日军动向。' },
+        { name: '刘建国', category: 2, symbolSize: 20, description: '失地农民子弟，15岁加入义勇军。擅长近战格斗，1939年雨花台战斗中用柴刀砍杀3名日军，后负责保护李秀文的安全。' },
+        { name: '孙卫国', category: 2, symbolSize: 20, description: '猎户之子，14岁加入。善用自制弓箭与步枪，在玄武湖周边击毙7名日军哨兵，曾在紫金山用弹弓传递情报纸条。' },
+        { name: '周兰', category: 2, symbolSize: 20, description: '教会学校学生（15岁），父母被日军杀害后加入。自学急救知识，在藏经洞用草药救治伤员，曾冒死穿越封锁线向张医生取药。' },
+        { name: '郑老师', category: 3, symbolSize: 25, description: '金陵女子文理学院教师，魏特琳助手。利用难民营身份为义勇军传递课本伪装的情报，掩护赵小红等女队员藏身宿舍。' },
+        { name: '张医生', category: 3, symbolSize: 25, description: '鼓楼医院医生，秘密为义勇军提供药品。将青霉素藏在中药包中，通过菜贩转运至紫金山，曾冒险为雷岳取出弹片。' },
+        { name: '李铁匠', category: 3, symbolSize: 25, description: '城南铁匠铺老板，儿子被日军杀害。将日军丢弃的弹壳改造成手榴弹，在铁砧下藏武器，1938年为义勇军修复20支步枪。' },
+        { name: '南京城区', category: 4, symbolSize: 35, description: '义勇军游击区，含夫子庙、新街口等。队员伪装成商贩、乞丐收集情报，1938年在此炸毁日军粮库1座。' },
+        { name: '紫金山', category: 4, symbolSize: 30, description: '义勇军核心基地，藏经洞为隐蔽所，小红山为弹药库。钟华在此绘制地图，王勇带队进行山地战术训练。' },
+        { name: '玄武湖周边', category: 4, symbolSize: 30, description: '情报中转站，湖边芦苇荡设暗号标记。孙卫国在此狙击日军，陈明发展渔民为情报员，传递日军巡逻路线。' },
+        { name: '雨花台', category: 4, symbolSize: 30, description: '激战地点，1939年5月义勇军在此伏击日军运输队，击毁军车3辆，刘建国等5人负伤。' },
+        { name: '嘉善寺', category: 4, symbolSize: 30, description: '义勇军发源地，收养60余名孤儿。陶行知曾在此授课，1937年沦陷后成为队员隐蔽所，后被日军炸毁。' }
+    ],
+    links: [
+        { source: '李秀文', target: '王勇', event: '1937年12月，紫金山硝烟未散，李秀文带3个孤儿脱险，蓝布旗袍划破，怀里紧护孤儿院花名册；王勇刚伏击日军，左臂中弹，口袋揣染血的部队番号布。"藏经洞还有42个孩子快断粮，他们会爬树、认野菜，记熟水井位置。"李秀文声音带哭腔却坚定。王勇包扎伤口："我知军火库位置，孩子们能望风吗？""最小的石头能在树上待一天不吭声！"李秀文眼里发亮。王勇攥紧步枪："你带孩子摸巡逻路线，我联络散兵——紫金山就是战场。"寒风掠过，两人望火光中的南京城，握紧拳头。' },
+        { source: '李秀文', target: '钟华', event: '1937年11月，李秀文在嘉善寺教孤儿读《正气歌》时，发现钟华组织同伴用石子练习投掷，破格让其担任班长，负责管理孤儿纪律。' },
+        { source: '钟华', target: '雷岳', event: '1938年1月，雷岳在紫金山砍柴时识破日军伪装的"难民"，及时报信让钟华带队转移，后被任命为副班长，负责警戒。' },
+        { source: '钟华', target: '金沙子', event: '1938年3月，金沙子在北固山放羊时发现日军仓库下的古墓道，钟华据此制定偷运武器计划，让其专司侦查任务。' },
+        { source: '李秀文', target: '陈明', event: '1938年1月，陈明在难民营采访时遇李秀文，得知其组织孤儿抗日，将日军布防草图藏在《论语》中相赠，随后加入负责情报。' },
+        { source: '李秀文', target: '赵小红', event: '1938年2月，赵小红在嘉善寺为伤员熬药时展现组织能力，李秀文让其统筹后勤，带女队员制作"土硝炸弹"。' },
+        { source: '王勇', target: '刘建国', event: '1938年3月，雨花台战斗中，刘建国父亲被日军杀害，他持柴刀砍伤日军，王勇救下并教其使用步枪，收为突击队员。' },
+        { source: '王勇', target: '孙卫国', event: '1938年4月，王勇在紫金山发现孙卫国用弓箭射中30米外的鸟，惊叹其准度，教其使用缴获的步枪，培养为狙击手。' },
+        { source: '赵小红', target: '周兰', event: '1938年6月，周兰在教会医院偷药时被抓，赵小红扮成护士救下，邀其加入负责救护，两人常伪装成姐妹进城买药。' },
+        { source: '郑老师', target: '李秀文', event: '1938年7月，郑老师在金陵女子文理学院难民营见到李秀文，将学生宿舍改为"缝纫班"，掩护赵小红等女队员藏身，传递日军"慰安所"情报。' },
+        { source: '张医生', target: '周兰', event: '1938年8月，周兰带雷岳（腿部中弹）求医，张医生在医院地下室做手术，教其识别抗生素，后每月通过菜贩送药至玄武湖。' },
+        { source: '李铁匠', target: '王勇', event: '1938年9月，王勇带3支炸膛的步枪找到李铁匠，见其儿子遗物（刻着"抗日"的铁环），铁匠含泪修复武器，此后每周秘密改造日军弹壳。' },
+        { source: '李秀文', target: '嘉善寺', event: '1937年秋，李秀文在嘉善寺任教，陶行知赠《正气歌》拓片，她在此启蒙孤儿爱国思想，城破后以寺庙为据点组织突围。' },
+        { source: '钟华', target: '紫金山', event: '1938年11月，钟华率队员在紫金山藏经洞建立基地，用石块封堵洞口仅留缝隙，储存从日军仓库偷来的50支步枪。' },
+        { source: '陈明', target: '玄武湖周边', event: '1938年12月，陈明联合湖边渔民，在芦苇荡插不同颜色的芦苇为暗号（红为危险、绿为安全），构建情报传递网。' },
+        { source: '刘建国', target: '南京城区', event: '1939年1月，刘建国扮成挑夫混入日军仓库，用赵小红制的"土炸弹"炸毁粮食储备，趁乱夺走3箱子弹。' },
+        { source: '孙卫国', target: '玄武湖周边', event: '1939年2月，孙卫国在玄武湖樱洲潜伏，用步枪击毙日军巡逻队队长，日军搜山三日无果，称其"幽灵射手"。' },
+        { source: '钟华', target: '雨花台', event: '1939年5月，钟华率队在雨花台伏击日军运输队，金沙子爬上塔台放哨，雷岳带队员埋地雷，击毁军车3辆。' },
+        { source: '南京城区', target: '紫金山', event: '义勇军常夜间从紫金山潜入城区，赵小红带队员扮成乞丐贴抗日标语，王勇率突击队员破坏日军电话线。' },
+        { source: '雷岳', target: '小红山', event: '1939年10月，日军包围小红山，雷岳带20余名队员守弹药库，见突围无望，拉响炸药与200余名日伪军同归于尽，尸骨与《正气歌》拓片同埋焦土。' }
+    ]
+};
+
+            // 设置配置项 - 使用force布局避免节点重叠
+            const option = {
+                tooltip: {
+                    trigger: 'item',
+                    triggerOn: 'mousemove',
+                    formatter: function(params) {
+                        if (params.dataType === 'node') {
+                            return params.data.name + '<br/>' + params.data.description;
+                        } else if (params.dataType === 'edge') {
+                            // 为event内容添加强制换行
+                            const formattedEvent = params.data.event.replace(/([，。；,;.])/g, '$1<br/>');
+                            return params.data.source + ' → ' + params.data.target + '<br/>' + formattedEvent;
+                        }
+                        return params.name;
+                    },
+                    // 调整提示框样式
+                    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                    borderColor: '#333',
+                    borderWidth: 1,
+                    padding: 10,
+                    textStyle: {
+                        fontSize: 14,
+                        lineHeight: 1.5,
+                        whiteSpace: 'normal'  // 允许文本自动换行
+                    },
+                    // 设置提示框宽度和最大高度
+                    width: 300,  // 固定宽度
+                    maxHeight: 400,
+                    // 配置提示框位置
+                    position: function(point, params, dom, rect, size) {
+                        // 居中显示
+                        const x = (size.viewSize[0] - size.contentSize[0]) / 2;
+                        const y = (size.viewSize[1] - size.contentSize[1]) / 2;
+                        return [x, y];
+                    }
+                },
+                legend: [
+                    {
+                        data: graph.categories.map(a => a.name)
+                    }
+                ],
+                series: [
+                    {
+                        name: '金陵孤儿义勇军',
+                        type: 'graph',
+                        layout: 'force', // 使用力导向布局
+                        force: {
+                            repulsion: 800,
+                            edgeLength: 100
+                        },
+                        data: graph.nodes,
+                        links: graph.links,
+                        categories: graph.categories,
+                        roam: true,
+                        label: {
+                            show: true,
+                            position: 'right',
+                            formatter: '{b}'
+                        },
+                        labelLayout: {
+                            hideOverlap: true
+                        },
+                        scaleLimit: {
+                            min: 0.4,
+                            max: 2
+                        },
+                        lineStyle: {
+                            color: 'source',
+                            curveness: 0.3
+                        },
+                        emphasis: {
+                            focus: 'adjacency',
+                            lineStyle: {
+                                width: 5
+                            }
+                        }
+                    }
+                ]
+            };
+
+            console.log('图表配置项:', option);
+            myChart.setOption(option);
+            console.log('图表已设置配置项');
+
+            // 响应窗口大小变化
+            window.addEventListener('resize', function() {
+                myChart.resize();
+                console.log('图表已调整大小');
+            });
+        }
+    </script>
+</body>
+</html>

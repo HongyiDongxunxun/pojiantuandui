@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>苏区儿童团红色旧址分布地图 - 儿童团历史足迹</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #8e0e00, #b21f1f, #8e0e00);
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .header p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        #map {
+            flex: 3;
+            height: 75vh;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
+        
+        .sidebar {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            height: 75vh;
+            overflow-y: auto;
+        }
+        
+        .sidebar h2 {
+            color: #b21f1f;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .site-list {
+            list-style: none;
+        }
+        
+        .site-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid #b21f1f;
+        }
+        
+        .site-item:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+        
+        .site-item h3 {
+            color: #b21f1f;
+            margin-bottom: 8px;
+        }
+        
+        .site-item p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        
+        .legend {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+        
+        .legend h4 {
+            margin-bottom: 10px;
+            color: #b21f1f;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .legend-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .intro-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 1200px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .intro-box h2 {
+            color: #b21f1f;
+            margin-bottom: 15px;
+        }
+        
+        .intro-content {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .intro-text {
+            flex: 2;
+        }
+        
+        .intro-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        /* 3D模型展示区域样式 */
+        .model-container {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 1500px;
+            max-height: 800px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .model-container h2 {
+            color: #b21f1f;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .model-content {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+        }
+        
+        .model-viewer {
+            flex: 4;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .model-iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 8px;
+        }
+        .model-buttons {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto; /* 添加滚动条 */
+            max-height: 600px;
+            padding-right: 5px; /* 为滚动条留出空间 */
+            padding: 5px 10px; /* 增加左右内边距 */
+            background: #f9f9f9; /* 添加背景色 */
+            border-radius: 8px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        /* 滚动条样式 */
+        .model-buttons::-webkit-scrollbar {
+            width: 8px;
+        }
+    
+        .model-buttons::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+    
+        .model-buttons::-webkit-scrollbar-thumb {
+            background: #808080;
+            border-radius: 4px;
+        }
+    
+        .model-buttons::-webkit-scrollbar-thumb:hover {
+            background: #8e0e00;
+        }
+        
+        .model-button {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+            color: #333;
+            font-size: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0; /* 防止按钮被压缩 */
+        }
+        
+        .model-button:hover {
+            background-color: #e0e0e0;
+            transform: translateY(-2px);
+        }
+        
+        .model-button.active {
+            background: linear-gradient(to right, #8e0e00, #b21f1f);
+            color: white;
+            box-shadow: 0 4px 8px rgba(178, 31, 31, 0.3);
+        }
+        
+        .model-button .icon {
+            display: block;
+            margin: 0 auto 10px;
+            font-size: 24px;
+        }
+        
+        .model-tip {
+            margin-top: 15px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            #map {
+                height: 60vh;
+            }
+            
+            .sidebar {
+                height: auto;
+            }
+            .model-iframe {
+                height: 400px;
+            }
+            
+            .intro-content {
+                flex-direction: column;
+            }
+
+            .model-content {
+                flex-direction: column;
+            }
+            .model-buttons {
+                max-height: 300px; /* 移动端调整高度 */
+            }
+        }
+        
+        .custom-popup .leaflet-popup-content-wrapper {
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .custom-popup .leaflet-popup-content {
+            margin: 15px;
+            min-width: 250px;
+        }
+        
+        .popup-title {
+            color: #b21f1f;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        
+        .popup-image {
+            width: 100%;
+            height: 150px;
+            background: #f0f0f0;
+            border-radius: 6px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            font-style: italic;
+        }
+        
+        .popup-section {
+            margin-bottom: 10px;
+        }
+        
+        .popup-section h4 {
+            color: #8e0e00;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>苏区儿童团红色旧址分布地图</h1>
+        <p>追寻儿童团历史足迹 - 革命摇篮中的少年先锋</p>
+    </div>
+    
+    <div class="intro-box">
+        <h2>苏区儿童团历史背景</h2>
+        <div class="intro-content">
+            <div class="intro-text">
+                <p>土地革命战争时期，在中国共产党的领导下，苏区建立了儿童团组织，将广大少年儿童团结起来，成为革命事业的后备力量。儿童团员们站岗放哨、传递情报、宣传革命，为保卫苏维埃政权做出了重要贡献。</p>
+                <p>本地图标注了20处与苏区儿童团相关的红色旧址，包括儿童团总部、训练场所、活动据点等重要地点，让我们一同追寻这些革命摇篮中的少年先锋足迹。</p>
+            </div>
+            <!-- 添加指定图片 -->
+            <div class="intro-image" style="background-image: url('https://picb7.photophoto.cn/12/129/12129807_1.jpg');"></div>
+        </div>
+    </div>
+    <!-- 3D模型展示区域 -->
+    <div class="model-container">
+        <h2>革命旧址3D虚拟重建</h2>
+        <div class="model-content">
+            <div class="model-viewer">
+                <iframe class="model-iframe" id="modelFrame" src="https://360vryun.com/t/5a391fe3bf3269f4" 
+                    title="中央儿童团总部旧址3D虚拟参观">
+                </iframe>
+                <p class="model-tip">
+                    提示：可通过鼠标拖拽旋转视角，滚轮缩放，点击热点查看详情，感受当年儿童团的活动环境
+                </p>
+            </div>
+            
+            <div class="model-buttons" id="modelButtons">
+                <button class="model-button active" data-src="https://360vryun.com/t/5a391fe3bf3269f4" data-title="中央儿童团总部旧址">
+                    <span class="icon">🏛️</span>
+                    中央革命根据地共青团历史陈列馆
+                </button>
+                <button class="model-button" data-src="https://360vryun.com/t/5a391fe3bf3269f4" data-title="井冈山革命博物馆">
+                    <span class="icon">🏛️</span>
+                    井冈山革命博物馆
+                </button>
+                <button class="model-button" data-src="https://360vryun.com/t/5a391fe3bf3269f4" data-title="瑞金儿童团训练营">
+                    <span class="icon">🏛️</span>
+                    瑞金中央革命根据地纪念馆
+                </button>
+                <button class="model-button" data-src="https://360vryun.com/t/5a391fe3bf3269f4" data-title="宁都儿童团哨所旧址">
+                    <span class="icon">🏛️</span>
+                    毛泽东才溪乡调查纪念馆
+                </button>
+                <button class="model-button" data-src="https://360vryun.com/t/5a391fe3bf3269f4" data-title="上杭县儿童团宣传站">
+                    <span class="icon">🏛️</span>
+                    川陕革命根据地博物馆
+                </button>
+                <button class="model-button" data-src="https://360vryun.com/t/5a391fe3bf3269f4" data-title="宁都儿童团哨所旧址">
+                    <span class="icon">🏛️</span>
+                    兴国革命纪念馆
+                </button>
+                <button class="model-button" data-src="https://360vryun.com/t/5a391fe3bf3269f4" data-title="上杭县儿童团宣传站">
+                    <span class="icon">🏛️</span>
+                    中国少年儿童运动安源纪念馆​
+                </button>
+                <button class="model-button" data-src="https://360vryun.com/t/5a391fe3bf3269f4" data-title="宁都儿童团哨所旧址">
+                    <span class="icon">🏛️</span>
+                    闽东苏区纪念馆
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div id="map"></div>
+        
+        <div class="sidebar">
+            <h2>儿童团相关旧址列表</h2>
+            <ul class="site-list" id="siteList">
+                <!-- 列表项由JavaScript动态生成 -->
+            </ul>
+            
+            <div class="legend">
+                <h4>图例说明</h4>
+                <div class="legend-item">
+                    <div class="legend-icon" style="background-color: #e74c3c;"></div>
+                    <span>儿童团总部/重要机构</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon" style="background-color: #3498db;"></div>
+                    <span>训练场所/学校</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon" style="background-color: #2ecc71;"></div>
+                    <span>活动据点/集会地点</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-icon" style="background-color: #f39c12;"></div>
+                    <span>事件发生地/纪念地</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>苏区红色旧址保护项目 © 2025 | 弘扬革命传统，传承红色基因</p>
+        <p>注：本地图中旧址位置为示意图，实际位置以官方公布为准</p>
+    </div>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        // 初始化地图
+        const map = L.map('map').setView([26.5, 116.0], 7);
+        
+        // 添加地图图层
+        const mapLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        
+        // 自定义图标
+        const icons = {
+            headquarters: L.divIcon({
+                className: 'custom-icon',
+                html: '<div style="background-color:#e74c3c; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold; border:2px solid white;">总</div>',
+                iconSize: [24, 24],
+                iconAnchor: [12, 12]
+            }),
+            training: L.divIcon({
+                className: 'custom-icon',
+                html: '<div style="background-color:#3498db; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold; border:2px solid white;">训</div>',
+                iconSize: [24, 24],
+                iconAnchor: [12, 12]
+            }),
+            activity: L.divIcon({
+                className: 'custom-icon',
+                html: '<div style="background-color:#2ecc71; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold; border:2px solid white;">活</div>',
+                iconSize: [24, 24],
+                iconAnchor: [12, 12]
+            }),
+            event: L.divIcon({
+                className: 'custom-icon',
+                html: '<div style="background-color:#f39c12; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold; border:2px solid white;">事</div>',
+                iconSize: [24, 24],
+                iconAnchor: [12, 12]
+            })
+        };
+        
+        // 儿童团相关旧址数据
+        const sites = [
+            {
+                id: 1,
+                name: "中央儿童团总部旧址",
+                type: "headquarters",
+                lat: 26.264,
+                lng: 116.018,
+                description: "中央苏区儿童团总部所在地，负责指导各苏区儿童团工作。可通过页面上方3D模型进行沉浸式参观。",
+                architecture: "典型的客家围屋建筑，砖木结构，两层楼高。",
+                events: "1931年在此召开第一次全国儿童团代表大会。",
+                history: "1930年成立，是苏区儿童团的最高领导机构，组织儿童参与革命活动。"
+            },
+            {
+                id: 2,
+                name: "瑞金儿童团训练营",
+                type: "training",
+                lat: 25.885,
+                lng: 116.034,
+                description: "中央苏区儿童团的主要训练基地，培养儿童团骨干力量。",
+                architecture: "一座宽敞的砖瓦房，设有教室和操场。",
+                events: "1932年在此举办了多次军事训练活动。",
+                history: "为苏区儿童团培养了大量优秀骨干。"
+            },
+            {
+                id: 5,
+                name: "宁都儿童团哨所旧址",
+                type: "event",
+                lat: 26.472,
+                lng: 116.018,
+                description: "儿童团执行站岗放哨任务的重要据点。",
+                architecture: "位于村口高地的简易哨所，竹木结构。",
+                events: "1931年儿童团员在此发现敌情，及时报警保卫了苏维埃机关。",
+                history: "儿童团员轮流值班，为保卫苏区安全做出重要贡献。"
+            },
+            {
+                id: 6,
+                name: "上杭县儿童团宣传站",
+                type: "activity",
+                lat: 25.050,
+                lng: 116.418,
+                description: "儿童团开展革命宣传工作的固定场所。",
+                architecture: "临街的两层小楼，一层为宣传栏，二层为工作间。",
+                events: "1934年儿童团在此创作了大量宣传画和标语。",
+                history: "儿童团员在此编写宣传材料，组织街头演讲，传播革命思想。"
+            },
+            {
+                id: 7,
+                name: "永定儿童团俱乐部",
+                type: "activity",
+                lat: 24.724,
+                lng: 116.732,
+                description: "儿童团文化娱乐活动的主要场所。",
+                architecture: "一座小型的礼堂，设有舞台和观众席。",
+                events: "1933年在此举办了多次文艺演出。",
+                history: "丰富了儿童团的文化生活，增强了团队凝聚力。"
+            }
+        ];
+        const markers = [];
+        const siteList = document.getElementById('siteList');
+        sites.forEach(site => {
+            const icon = icons[site.type];
+            const marker = L.marker([site.lat, site.lng], { icon: icon }).addTo(map);
+            const popupContent = `
+                <div class="popup-title">${site.name}</div>
+                <div class="popup-section">
+                    <h4>描述</h4>
+                    <p>${site.description}</p>
+                </div>
+                <div class="popup-section">
+                    <h4>建筑特色</h4>
+                    <p>${site.architecture}</p>
+                </div>
+                <div class="popup-section">
+                    <h4>相关事件</h4>
+                    <p>${site.events}</p>
+                </div>
+                <div class="popup-section">
+                    <h4>历史背景</h4>
+                    <p>${site.history}</p>
+                </div>
+            `;
+            marker.bindPopup(popupContent, { className: 'custom-popup' });
+            markers.push(marker);
+            
+            // 添加到侧边栏列表
+            const listItem = document.createElement('li');
+            listItem.className = 'site-item';
+            listItem.innerHTML = `
+                <h3>${site.name}</h3>
+                <p>${site.description}</p>
+            `;
+            
+            // 点击列表项时定位到地图标记
+            listItem.addEventListener('click', () => {
+                map.setView([site.lat, site.lng], 14);
+                marker.openPopup();
+            });
+            
+            siteList.appendChild(listItem);
+        });
+        
+        // 创建标记聚类组
+        const markerCluster = L.markerClusterGroup();
+        markers.forEach(marker => markerCluster.addLayer(marker));
+        map.addLayer(markerCluster);
+        
+        // 添加比例尺控件
+        L.control.scale({imperial: false}).addTo(map);
+        
+        // 添加数据来源说明
+        map.attributionControl.addAttribution('红色旧址数据来源：苏区历史档案馆');
+
+        // 3D模型按钮功能
+        const modelFrame = document.getElementById('modelFrame');
+        const modelButtons = document.querySelectorAll('.model-button');
+        
+        // 切换模型函数
+        function switchModel(event) {
+            const button = event.currentTarget;
+            const src = button.getAttribute('data-src');
+            const title = button.getAttribute('data-title');
+            
+            // 更新iframe的src
+            modelFrame.src = src;
+            modelFrame.title = title + "3D虚拟参观";
+            
+            // 更新按钮状态
+            modelButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            button.classList.add('active');
+        }
+        
+        // 为每个按钮添加点击事件
+        modelButtons.forEach(button => {
+            button.addEventListener('click', switchModel);
+        });
+
+    </script>
+</body>
+</html>

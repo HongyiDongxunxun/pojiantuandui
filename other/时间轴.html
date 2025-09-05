@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>苏区儿童团（1927-1930）关键事件时间轴</title>
+  <!-- 添加Font Awesome图标库 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- 添加favicon -->
+  <!-- 基本favicon -->
+  <link rel="icon" href="image/favicon.ico" sizes="any">
+  <!-- SVG格式(现代浏览器) -->
+  <link rel="icon" href="image/favicon.svg" type="image/svg+xml">
+  <!-- PNG格式 -->
+  <link rel="icon" type="image/png" href="image/favicon-96x96.png" sizes="96x96">
+  <!-- PWA配置 -->
+  <link rel="manifest" href="image/site.webmanifest">
+  <!-- Apple设备图标 -->
+  <link rel="apple-touch-icon" href="image/apple-touch-icon.png">
+  <!-- 微软磁贴图标 -->
+  <meta name="msapplication-TileImage" content="mstile-144x144.png">
+  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="theme-color" content="#ffffff">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei",  sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+      line-height: 1.6;
+      color: #333;
+    }
+
+    /* 头部样式 */
+    header {
+      background: linear-gradient(90deg, #a2190a 0%, #412818 100%);
+      color: #fff;
+      padding: 15px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .logo span {
+      color: #f1c40f;
+      font-family: "STKaiti", serif;
+    }
+
+    .social {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #c0392b;
+      color: #fff;
+      padding: 8px 15px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      border: 1px solid #922b21;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background: #e74c3c;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    /* 项目标题样式 */
+    .project-name {
+      font-size: 36px;
+      text-align: center;
+      margin: 25px 0 15px;
+      color: #2c3e50;
+      position: relative;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    
+    .project-name::after {
+      content: "";
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background-color:#c0392b;
+      border-radius: 2px;
+    }
+
+    /* 筛选控制区 */
+    .controls-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin: 30px 0;
+    }
+
+    .legend-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .legend-title {
+      font-size: 18px;
+      color: #2c3e50;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+    }
+
+    .legend-title i {
+      margin-right: 8px;
+      color: #e74c3c;
+    }
+
+    .category-legend {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .category-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background-color: #f8f9fa;
+      border: 1px solid #eee;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .category-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    
+    .category-item.active {
+      border-color: #3498db;
+      background-color: #e3f2fd;
+    }
+    
+    .category-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    
+    .all .category-color { background-color: #815d23; }
+    .organization .category-color { background-color: #3498db; }
+    .propaganda .category-color { background-color: #e74c3c; }
+    .support .category-color { background-color: #2ecc71; }
+    .education .category-color { background-color: #f39c12; }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f8f9fa;
+      border-radius: 30px;
+      padding: 5px 15px;
+      border: 1px solid #ddd;
+    }
+    
+    .search-box input {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      outline: none;
+      width: 200px;
+    }
+    
+    .search-box button {
+      background: none;
+      border: none;
+      color: #777;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    
+    .search-box button:hover {
+      color: #e74c3c;
+    }
+
+    /* 时间轴核心样式 */
+    #timeline {
+      position: relative;
+      padding: 30px 0;
+      margin-top: 10px;
+    }
+
+    /* 时间轴垂直分割线 */
+    #timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(to bottom, #c0392b, #2c3e50);
+      transform: translateX(-50%);
+      z-index: 0;
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    
+
+    .timeline-item {
+      margin-bottom: 70px;
+      position: relative;
+      width: 50%;
+      padding: 0 35px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+    
+    /* 初始状态通过JS设置左右位置 */
+    .timeline-item.left {
+      float: left;
+      clear: both;
+    }
+    
+    .timeline-item.right {
+      float: right;
+      clear: both;
+    }
+    
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 时间轴点（图标容器） */
+    .timeline-icon {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(-50%);
+      z-index: 10;
+      box-shadow: 0 0 0 6px #f8f8f8, 0 4px 10px rgba(0,0,0,0.15);
+      transition: all 0.4s ease;
+      border: 2px solid white;
+    }
+    
+    .timeline-item:hover .timeline-icon {
+      transform: translateX(-50%) scale(1.15);
+      box-shadow: 0 0 0 6px #f8f8f8, 0 6px 15px rgba(0,0,0,0.25);
+    }
+
+    .timeline-icon i {
+      font-size: 26px;
+      color: white;
+    }
+
+    /* 时间轴内容 */
+    .timeline-content {
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      position: relative;
+      border-left: 3px solid #d73514;
+      transition: all 0.4s ease;
+    }
+    
+    /* 右侧内容对齐 */
+    .timeline-content.right {
+      float: right;
+      border-left: none;
+      border-right: 3px solid #e74c3c;
+    }
+
+    .timeline-item:hover .timeline-content {
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      transform: translateY(-5px);
+    }
+
+    .timeline-content h2 {
+      font-size: 22px;
+      color: #2c3e50;
+      margin-bottom: 12px;
+      font-weight: 700;
+      border-left: 3px solid #e74c3c;
+      padding-left: 10px;
+    }
+
+    .timeline-content p {
+      margin-bottom: 20px;
+      color: #555;
+      line-height: 1.8;
+      font-size: 15.5px;
+    }
+    
+    .timeline-content .date {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+      padding: 4px 12px;
+      background: #f8f9fa;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    /* 事件分类颜色系统 */
+    /* 组织建设 - 蓝色主题 */
+    .category-organization .timeline-icon {
+      background-color: #3498db;
+    }
+    .category-organization .timeline-content h2 {
+      border-left-color: #3498db;
+    }
+    .category-organization .timeline-content.right {
+      border-right-color: #3498db;
+    }
+    .category-organization .timeline-content {
+      border-left-color: #3498db;
+    }
+    .category-organization .date {
+      background-color: #e3f2fd;
+      color: #3498db;
+    }
+    .category-organization .btn {
+      background-color: #3498db;
+      border-color: #2980b9;
+    }
+    .category-organization .btn:hover {
+      background-color: #2980b9;
+    }
+
+    /* 宣传活动 - 红色主题 */
+    .category-propaganda .timeline-icon {
+      background-color: #e74c3c;
+    }
+    .category-propaganda .timeline-content h2 {
+      border-left-color: #e74c3c;
+    }
+    .category-propaganda .timeline-content.right {
+      border-right-color: #e74c3c;
+    }
+    .category-propaganda .timeline-content {
+      border-left-color: #e74c3c;
+    }
+    .category-propaganda .date {
+      background-color: #fdecea;
+      color: #e74c3c;
+    }
+    .category-propaganda .btn {
+      background-color: #e74c3c;
+      border-color: #c0392b;
+    }
+    .category-propaganda .btn:hover {
+      background-color: #c0392b;
+    }
+
+    /* 支援前线 - 绿色主题 */
+    .category-support .timeline-icon {
+      background-color: #2ecc71;
+    }
+    .category-support .project-name::after {
+      background-color: #2ecc71;
+    }
+    .category-support .timeline-content h2 {
+      border-left-color: #2ecc71;
+    }
+    .category-support .timeline-content.right {
+      border-right-color: #2ecc71;
+    }
+    .category-support .timeline-content {
+      border-left-color: #2ecc71;
+    }
+    .category-support .date {
+      background-color: #eafaf1;
+      color: #27ae60;
+    }
+    .category-support .btn {
+      background-color: #2ecc71;
+      border-color: #27ae60;
+    }
+    .category-support .btn:hover {
+      background-color: #27ae60;
+    }
+
+    /* 思想教育 - 黄色主题 */
+    .category-education .timeline-icon {
+      background-color: #f39c12;
+    }
+    .category-education .timeline-content h2 {
+      border-left-color: #f39c12;
+    }
+    .category-education .timeline-content.right {
+      border-right-color: #f39c12;
+    }
+    .category-education .timeline-content {
+      border-left-color: #f39c12;
+    }
+    .category-education .date {
+      background-color: #fff9e6;
+      color: #f39c12;
+    }
+    .category-education .btn {
+      background-color: #f39c12;
+      border-color: #e67e22;
+    }
+    .category-education .btn:hover {
+      background-color: #e67e22;
+    }
+
+    /* 悬浮按钮样式 */
+    /* 回到顶部按钮样式 */
+    .scroll-to-top {
+      position: fixed;
+      bottom: 90px; /* 在来到底部按钮上方 */
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e3a644, #ad7a1c);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      transition: all 0.5s ease;
+      opacity: 0.9;
+    }
+
+    .scroll-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      opacity: 1;
+    }
+
+    .scroll-to-top i {
+      font-size: 24px;
+      animation: bounce 3s infinite;
+    }
+
+    .scroll-to-bottom {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c0392b, #a2190a);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      transition: all 0.5s ease;
+      opacity: 0.9;
+    }
+    
+    .scroll-to-bottom:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      opacity: 1;
+    }
+    
+    .scroll-to-bottom i {
+      font-size: 24px;
+      animation: bounce 3s infinite;
+    }
+    /* 调整来到底部按钮的位置 */
+    .scroll-to-bottom {
+      bottom: 30px; /* 保持原有位置 */
+    }
+    /* 新增：时间轴底部箭头 */
+    .timeline-end-arrow {
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 12px solid #2c3e50;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-10px);}
+      60% {transform: translateY(-5px);}
+    }
+
+    /* 无结果提示 */
+    .no-results {
+      text-align: center;
+      padding: 40px 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin: 30px 0;
+      display: none;
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    .no-results i {
+      font-size: 48px;
+      color: #e74c3c;
+      margin-bottom: 20px;
+    }
+    
+    .no-results h3 {
+      font-size: 24px;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+    
+    .no-results p {
+      color: #666;
+      margin-bottom: 20px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .no-results .btn {
+      margin-top: 10px;
+    }
+    /* 重置搜索按钮样式 */
+    #resetSearch {
+      padding: 5px 12px; /* 减小内边距 */
+      font-size: 16px;   /* 减小字体大小 */
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 992px) {
+      .controls-section {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+      }
+      
+      .search-box {
+        width: 100%;
+      }
+      
+      .search-box input {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .project-name {
+        font-size: 28px;
+      }
+      
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .social {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      #timeline::before {
+        left: 30px;
+        width: 3px;
+      }
+      
+      .timeline-item {
+        width: 100%;
+        margin-bottom: 60px;
+        padding-left: 80px;
+        padding-right: 20px;
+        float: none !important;
+      }
+      
+      .timeline-icon {
+        left: 30px;
+        width: 50px;
+        height: 50px;
+      }
+      
+      .timeline-icon i {
+        font-size: 22px;
+      }
+
+      .scroll-to-top {
+        bottom: 80px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+      }
+      
+      .scroll-to-top i {
+        font-size: 20px;
+      }
+      
+      .scroll-to-bottom {
+        bottom: 20px;
+      }
+      
+      /* 移动端统一左侧竖线 */
+      .timeline-content {
+        border-left: 3px solid #e74c3c !important;
+        border-right: none !important;
+      }
+      .category-organization .timeline-content {
+        border-left-color: #3498db !important;
+      }
+      .category-propaganda .timeline-content {
+        border-left-color: #e74c3c !important;
+      }
+      .category-support .timeline-content {
+        border-left-color: #2ecc71 !important;
+      }
+      .category-education .timeline-content {
+        border-left-color: #f39c12 !important;
+      }
+      /* 移动端重置按钮样式 */
+      #resetSearch {
+        padding: 5px 10px;
+        font-size: 13px;
+      }
+    }
+    
+
+    /* 底部样式 */
+    footer {
+      background: #2c3e50;
+      color: #ecf0f1;
+      padding: 30px 0;
+      margin-top: 50px;
+      text-align: center;
+    }
+    
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .footer-logo {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #f1c40f;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    
+    .footer-links a {
+      color: #bdc3c7;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-links a:hover {
+      color: #f1c40f;
+    }
+    
+    .copyright {
+      margin-top: 20px;
+      color: #95a5a6;
+      font-size: 14px;
+    }
+    
+    /* 动画效果 */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animated {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    /* 清除浮动 */
+    .clearfix::after {
+      content: "";
+      display: table;
+      clear: both;
+    }
+
+    /* 搜索计数 */
+    .results-count {
+      text-align: left;
+      margin: 10px 0;
+      font-size: 14px;
+      color: #666;
+      font-style: italic;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- 头部 -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <h1 class="logo">
+          苏区儿童团<span>1927-1930 历史时间轴</span>
+        </h1>
+        <section class="social">
+          <a target="_blank" class="btn" href="#"><i class="fas fa-database"></i> 数据库</a>
+          <a target="_blank" class="btn" href="links/sitemap.html"><i class="fas fa-sitemap"></i> 组织架构</a>
+          <a target="_blank" class="btn" href="links/suqv_map.html"><i class="fas fa-map-marked-alt"></i> 分布地图</a>
+        </section>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容 -->
+  <div class="container">
+    <h1 class="project-name">苏区儿童团（1927-1930）关键事件</h1>
+    
+    <!-- 筛选控制区 -->
+    <div class="controls-section">
+      <div class="legend-section">
+        <h3 class="legend-title"><i class="fas fa-map-signs"></i> 图例</h3>
+        <div class="category-legend">
+          <div class="category-item all active" data-category="all">
+            <span class="category-color"></span>
+            <span>全部事件</span>
+          </div>
+          <div class="category-item organization" data-category="organization">
+            <span class="category-color"></span>
+            <span>组织建设</span>
+          </div>
+          <div class="category-item propaganda" data-category="propaganda">
+            <span class="category-color"></span>
+            <span>宣传活动</span>
+          </div>
+          <div class="category-item support" data-category="support">
+            <span class="category-color"></span>
+            <span>支援前线</span>
+          </div>
+          <div class="category-item education" data-category="education">
+            <span class="category-color"></span>
+            <span>思想教育</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="search-box">
+        <input type="text" placeholder="搜索历史事件..." id="searchInput">
+        <button id="searchButton"><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+
+    <!-- 搜索结果计数 -->
+    <div class="results-count" id="resultsCount">
+      显示全部事件
+    </div>
+
+    <!-- 无结果提示 -->
+    <div class="no-results" id="noResults">
+      <i class="fas fa-search-minus"></i>
+      <h3>未找到匹配的事件</h3>
+      <p>当前搜索条件下没有找到相关历史事件，请尝试其他关键词或筛选条件。</p>
+      <button id="resetSearch" class="btn"><i class="fas fa-sync-alt"></i> 重置搜索</button>
+    </div>
+    
+    <div id="timeline" class="clearfix">
+      <div class="timeline-item category-propaganda">
+        <div class="timeline-icon">
+          <i class="fas fa-sitemap"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1927年2月28日</span>
+          <h2>新堤市儿童团反英大罢工</h2>
+          <p>
+            1927年2月28日，湖北新堤市总工会发动反英罢工，200余名儿童团员组成宣传队沿街演讲、高呼口号、散发传单，齐唱《国际歌》《工人歌》，带动近两万人参与游行。儿童团行动有力配合武汉收回英租界斗争，成为沔阳反帝运动的核心力量。
+          </p>
+          <a href="https://xtdasz.cnxiantao.com/xwdt/ddzx/201705/t20170511_224713.shtml" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-propaganda">
+        <div class="timeline-icon">
+          <i class="fas fa-sitemap"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1927年春</span>
+          <h2>松滋首个儿童团成立与“四禁”运动</h2>
+          <p>
+            1927年春，松滋第一区党部建立首个儿童团（团长刘明启），50余名团员身着统一中山装，开展铁腕斗争：捣毁鸦片馆并焚烧烟具（排长胡拓率队对抗持刀顽抗的烟馆老板）；突袭赌场销毁赌具；教育妓女转业；查封“哈德门”香烟等洋货当街焚毁。
+          </p>
+          <a href="https://www.krzzjn.com/show-948-63231.html" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1927年8月</span>
+          <h2>秋收起义中的少年先锋队</h2>
+          <p>
+            1927年8月，湖南、江西等地革命少年自发组织，协助起义军传递情报、站岗放哨、运送物资，展现革命热情与组织能力。这些少年先锋队员在艰苦环境中坚持斗争，为革命事业作出了重要贡献。
+          </p>
+          <a href="https://example.com/autumn-uprising" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1927年11月23日</span>
+          <h2>井冈山儿童团成立大会</h2>
+          <p> 
+            1927年11月23日，在红军攻克茶陵后，茨坪乡苏维埃政府组织37名少年成立首个正规儿童团，制定《儿童团守则十二条》，要求成员"每天认三个生字，会唱三首革命歌"。
+          </p>
+          <a href="https://example.com/jinggangshan-children" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1928年2月</span>
+          <h2>井冈山首个儿童团组织成立</h2>
+          <p>
+            1928年2月，在毛泽东同志关怀下，井冈山革命根据地成立首个正式儿童团组织"共产主义儿童团"，明确"团结儿童、学习革命知识、为红军服务"宗旨。这一组织的建立标志着苏区儿童运动的规范化发展。
+          </p>
+          <a class="btn" target="_blank" href="https://www.jgsgmbwg.com/" >查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-education">
+        <div class="timeline-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1928年3月12日</span>
+          <h2>儿童识字班开课</h2>
+          <p>
+            1928年3月12日，永新县塘边村儿童团在毛泽东指导下，于3月12日（孙中山逝世纪念日）创办首个"列宁室"。团员们用树枝在地上写字，收集破布缝成识字袋，首月即教会20余名儿童认50余个革命词汇。
+          </p>
+          <a href="https://example.com/tangbian-school" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-propaganda">
+        <div class="timeline-icon">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1928年3月15日</span>
+          <h2>永新县儿童团宣传战</h2>
+          <p>
+            1928年3月15日，127名儿童团员连夜在城墙上张贴300余张标语，"打倒国民党反动派""红军万岁"等口号遍布主要街道，配合红军完成战略撤退。
+          </p>
+          <a href="https://example.com/yongxin-propaganda" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-education">
+        <div class="timeline-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1928年4月</span>
+          <h2>井冈山“小先生”识字运动</h2>
+          <p>
+            1928年4月，针对苏区90%文盲率，宁冈县茅坪乡儿童团开展“小先生制”：白天在列宁小学学习，夜晚提马灯教成人识字。14岁团长王紫峰编《红军识字歌》：“上字下面加一竖，土地革命要深入；工字中间穿根棍，赤卫队员拿枪盾”。至1929年底，该模式推广至23县，扫盲5万余人。
+          </p>
+          <a href="https://www.sohu.com/a/464925440_121124340" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1928年5月</span>
+          <h2>《儿童团章程（草案）》制定</h2>
+          <p>
+            1928年5月，井冈山革命根据地制定《儿童团章程（草案）》，规定组织原则、成员条件与任务职责，明确"时刻准备着，为革命事业贡献力量"口号。这是中国儿童团历史上的首部正式规章制度。
+          </p>
+          <a href="#" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1928年7月</span>
+          <h2>永新县儿童团“盐背篓”行动</h2>
+          <p>
+            1928年7月，国民党封锁导致苏区盐荒，永新县200余名儿童团员组成运输队，用双层底背篓伪装，从白区偷运食盐。9岁团员王瑞生独创“竹筒藏盐法”，累计运送食盐300余斤，被誉为“红军小骆驼”。该行动持续至1929年3月，解决红军医院消毒盐短缺危机。
+          </p>
+          <a href="http://jxfazhi.jxnews.com.cn/system/2021/06/01/019246315.shtml" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-propaganda">
+        <div class="timeline-icon">
+          <i class="fas fa-microphone-alt"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1928年9月</span>
+          <h2>兴国儿童宣传队行动</h2>
+          <p>
+            1928年9月，江西兴国县儿童团组成20支宣传队，在“扩红运动”中巡回演唱《十送红军》等歌曲，配合动员千余人参军，获县苏维埃表彰。
+          </p>
+          <a href="#" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1928年9月</span>
+          <h2>瑞金儿童团“护粮抢收队”</h2>
+          <p>
+            1928年9月，国民党军进犯前夕，瑞金县200余名儿童团员组成抢收队，连夜帮助红军家属收割稻谷。13岁队长钟民发明“星火传递法”：田埂每50米设火把哨岗，发现敌情即灭火示警。三昼夜抢收稻谷800余担，确保军粮及时转移。
+          </p>
+          <a href="http://www.ruijin.gov.cn/c100244/2023-09/14/content_1b3e5f7d3a3c4e0b8b5d3c7f8c9e5f5e.shtml" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-flag"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年1月</span>
+          <h2>赣南闽西根据地儿童团大发展</h2>
+          <p>
+            1929年1月，随着红四军向赣南、闽西进军，儿童团组织迅速在这些地区发展壮大。至1929年3月，赣南地区已建立12个儿童团支部，团员总数超过800人，形成了较为完善的组织体系。
+          </p>
+          <a href="#" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-first-aid"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年2月</span>
+          <h2>闽西儿童团“药箱接力”行动</h2>
+          <p>
+            1929年2月，红军医院药品告急，龙岩县儿童团组建12支运输小队。11岁团员张水莲将药品装入腌菜坛，伪装成走亲戚的村姑穿越封锁线。采用“五里一换人”的接力方式，两周内运送奎宁、磺胺等紧缺药品47箱，挽救300余名伤员生命。
+          </p>
+          <a href="http://ly.fjsen.com/2021-04/15/content_30646524.htm" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年3月15日</span>
+          <h2>赣东北信江特委成立少年先锋队</h2>
+          <p>
+            1929年3月15日，赣东北信江特委为适应军事斗争需要，正式成立少年先锋队组织，标志着苏区少年军事化团体建设的开端。该组织迅速在弋阳、横峰等县发展，成为红军重要的后备力量。
+          </p>
+          <a href="https://example.com/ganjidong-shaoxian" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-education">
+        <div class="timeline-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年3月</span>
+          <h2>赣南“红色童谣”创作竞赛</h2>
+          <p> 1929年3月，赣南儿童团开展“红色童谣”创作竞赛，激发儿童团员创作热情。
+            少共赣西南特委发起童谣创作运动，兴国县儿童团改编传统山歌：<br>
+            “月光光，照池塘，阿哥参军上战场；<br>
+            儿童团，站岗忙，定叫白匪无处藏！”<br>
+            三个月收集作品427首，印制《革命童谣集》2万册，其中17首被谱曲传唱至各苏区。
+          </p>
+          <a href="https://www.sohu.com/a/464925440_121124340" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-propaganda">
+        <div class="timeline-icon">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年4月</span>
+          <h2>闽西苏区儿童团"扩红"宣传运动</h2>
+          <p>
+            1929年4月，闽西儿童团组织"扇子队"，在红军休整时表演节目、送水打扇，并动员青年参军，宣传"一人参军，全家光荣"的口号。这一创新宣传方式极大鼓舞了青年参军热情。
+          </p>
+          <a href="#" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-hand-holding-heart"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年5月20日</span>
+          <h2>龙源口战役后勤支援</h2>
+          <p>
+            1929年5月20日，莲花县儿童团组织150人运输队，用独轮车运送弹药3000发、粮食2000斤，途中突破敌军两次封锁，建立"儿童运输模范连"称号。
+          </p>
+          <a href="https://example.com/longyuankou-support" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-propaganda">
+        <div class="timeline-icon">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年5月</span>
+          <h2>反军阀宣传游行</h2>
+          <p>
+            1929年5月，赣南儿童团联合农会开展"五月宣传周"，手持"打倒军阀混战"标语沿街宣讲。于都县儿童团员将地主剥削故事编成快板，在3个墟日演出12场，吸引5000余人次围观。
+          </p>
+          <a href="https://example.com/yudu-rally" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-flag"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年7月</span>
+          <h2>闽西劳动童子团规模化</h2>
+          <p>
+            1929年7月，中共闽西一大通过《共青团工作决议案》，要求各县乡建立劳动童子团。至1929年7月底，龙岩、上杭等地组建300余个团部，成员超万人
+          </p>
+          <a href="#" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年7月</span>
+          <h2>劳动童子团地方组织成立</h2>
+          <p>
+            1929年7月，江西、湘赣等根据地率先成立劳动童子团，组织贫苦工农子弟参与革命。团员佩戴红领带，行举手礼，以"准备着，打倒帝国主义！"为口号，成为早期儿童组织的核心力量。至1930年6月，湘鄂赣边区已发展4000余名团员。
+          </p>
+          <a href="#" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+
+      <!--  -->
+      <div class="timeline-item category-propaganda">
+        <div class="timeline-icon">
+          <i class="fas fa-plane"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年9月</span>
+          <h2>湘鄂西儿童团参与赤色戒严</h2>
+          <p>
+            1929年9月，湘鄂西特委建立儿童团，配合赤卫队在村口设卡，盘查可疑人员，监视地主活动。至1931年，监利、沔阳等县儿童团员超8万人
+          </p>
+          <a href="#" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年10月26日</span>
+          <h2>湘赣边儿童团统一整编</h2>
+          <p>
+            1929年10月26日，"五岁至十五岁贫苦儿童均可加入"，设立小队长、中队长、大队长三级编制，全区儿童团员突破1.2万人。
+          </p>
+          <a href="https://example.com/xianggan-org" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1929年11月</span>
+          <h2>黄安儿童团“护粮敢死队”</h2>
+          <p>
+            1929年11月，鄂豫皖苏区反围剿期间，黄安县七里坪儿童团组建60人“护粮敢死队”，夜间肩挑背扛转移公粮。13岁队长吴焕先发明“灯笼接力法”：山顶设信号灯，敌近亮红灯，敌远亮绿灯，三夜转移粮食2000余担，保障红军主力部队供给。
+          </p>
+          <a href="https://www.hbdsw.org.cn/dsyw/2023-08-30/1269.html" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-hands-helping"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年1月8日</span>
+          <h2>第一次反围剿支前</h2>
+          <p>
+            1930年1月8日，红军发起第一次反围剿作战期间，吉安儿童团在富田至东固的50里山路上设12个茶水站。团员们每日早4点起床烧水，累计为红军送水300余担，还用竹篓收集弹壳供兵工厂复用。
+          </p>
+          <a href="https://example.com/diyi-fankong" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-education">
+        <div class="timeline-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年1月</span>
+          <h2>儿童团口号统一</h2>
+          <p>
+            1930年1月，共青团五届三中全会决议明确儿童团口号为 “准备着，时时刻刻准备着” ，取代早期劳动童子团口号。
+          </p>
+          <a class="btn" target="_blank" href="https://www.jgsgmbwg.com/" >查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-propaganda">
+        <div class="timeline-icon">
+          <i class="fas fa-plane"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年1月</span>
+          <h2>"红色儿童号"飞机募捐宣传</h2>
+          <p>
+            1930年1月，江西儿童团发起"捐献一架飞机给红军"的宣传活动，通过街头演讲、募捐演出等方式筹集资金，最终成功捐献"红色儿童号"飞机，展现了儿童团在革命宣传中的重要作用。
+          </p>
+          <a href="#" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-education">
+        <div class="timeline-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年2月8日</span>
+          <h2>东固革命根据地识字班</h2>
+          <p>
+            1930年2月8日，吉安县儿童团创办"红孩子夜校"，使用自编教材《算术与革命》，教授算术的同时融入土地测量知识，首期培养52名能写简单书信的学员。
+          </p>
+          <a href="https://example.com/donggu-education" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-propaganda">
+        <div class="timeline-icon">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年2月14日</span>
+          <h2>元宵节革命灯会</h2>
+          <p>
+            1930年2月14日，瑞金城区儿童团举办"红红火火闹元宵"活动，自制纸灯笼300余盏，灯面绘制"分田分地真忙""打倒土豪劣绅"等图案。晚8时起，儿童举灯绕城游行，沿途高唱《国际歌》，吸引数万群众围观。
+          </p>
+          <a href="https://example.com/ruijin-lantern" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+      
+      <!--  -->
+      <div class="timeline-item category-education">
+        <div class="timeline-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年4月4日</span>
+          <h2>首个“共产儿童节”</h2>
+          <p>
+            1930年4月4日，共青团中央将4月4日定为“共产儿童节”，赣南、闽西苏区举行首届庆祝活动，儿童团宣誓、游行并开展军事操练，强化革命认同。
+          </p>
+          <a class="btn" target="_blank" href="https://www.jgsgmbwg.com/" >查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年4月</span>
+          <h2>“小铁骑”送信队组建</h2>
+          <p>
+            1930年4月，瑞金儿童团选拔12-15岁团员组成“小铁骑”交通队，在第一次反“围剿”期间穿越封锁线传递情报，至1930年底累计送信2000余封。
+          </p>
+          <a href="https://example.com/autumn-uprising" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-propaganda">
+        <div class="timeline-icon">
+          <i class="fas fa-bullhorn"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年4月12日</span>
+          <h2>闽西儿童团标语战役</h2>
+          <p>
+            1930年4月12日，上杭县儿童团组织300余名团员，在城门、街道、祠堂等处张贴"打倒国民党反动派""红军万岁"等标语1200余张，配合红军完成战略撤退，形成独特的视觉宣传攻势。
+          </p>
+          <a href="https://example.com/minxi-biaoyu" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-propaganda">
+        <div class="timeline-icon">
+          <i class="fas fa-plane"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年4月</span>
+          <h2>“少共星期六”义务劳动制度化</h2>
+          <p>
+            1930年4月，儿童团每周六分组为红军家属挑水、种菜、砍柴，形成固定制度。该活动被《红色中华》报道表扬，成为苏区典型拥军模式。
+          </p>
+          <a href="#" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-education">
+        <div class="timeline-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年4月20日</span>
+          <h2>列宁小学教材编写</h2>
+          <p>
+            1930年4月20日，兴国县儿童团协助教育部门编撰首套苏区儿童教材《红色小先生》。内容包括"共产党像太阳""分田歌"等课文，配套木刻插图。教材印发2000余册，成为苏区儿童启蒙核心读物。
+          </p>
+          <a href="https://example.com/xingguo-textbook" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-mail-bulk"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年5月</span>
+          <h2>湘鄂赣“鸡毛信”情报网</h2>
+          <p>
+            1930年5月，平江县儿童团建立百里情报传递网。采用三重加密：竹竿刻痕记里程、童谣歌词藏指令、发辫系结示紧急。14岁交通员李贞（后为开国女将军）创单日传递18封急件记录，确保红军及时掌握敌军调动情报。
+          </p>
+          <a href="https://www.hnrmb.com/content/202205/16/c76924.html" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-education">
+        <div class="timeline-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年5月30日</span>
+          <h2>五卅纪念日反帝宣讲</h2>
+          <p>
+            1930年5月30日，儿童团在集市集会演讲，揭露帝国主义罪行，呼应五卅运动五周年。如兴国县儿童团编演活报剧《打倒列强》
+          </p>
+          <a class="btn" target="_blank" href="https://www.jgsgmbwg.com/" >查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年6月</span>
+          <h2>闽西儿童团“十万草鞋慰红军”</h2>
+          <p>
+            1930年6月，为支援红军反围剿，龙岩县儿童团发起“一人三双草鞋”运动。上杭县才溪乡12岁女团员林宝姑创造“日夜轮作法”：白天放哨带稻草搓绳，夜晚借月光编织，日均制鞋2双。三个月内闽西苏区儿童共献草鞋12.6万双，解决红军行军鞋荒。
+          </p>
+          <a href="http://fj.people.com.cn/n2/2021/0413/c181466-34677303.html" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年7月12日</span>
+          <h2>少先队总队部成立</h2>
+          <p>
+            1930年7月12日，在红一军团指挥部，13个县的儿童团代表召开第一次代表大会，通过《少年先锋队总章程》，确立"三不准"纪律：不准泄露秘密、不准脱离岗位、不准畏惧战斗。
+          </p>
+          <a href="https://example.com/shaoxiandui-congress" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-boxes"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年8月</span>
+          <h2>子弹壳回收运动</h2>
+          <p>
+            1930年8月，闽西长汀县儿童团响应红军兵工厂号召，一月内收集子弹壳4.2万枚、废铁千斤，缓解军工材料短缺问题。
+          </p>
+          <a href="https://example.com/autumn-uprising" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-fire"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年8月</span>
+          <h2>吉安儿童团“烟雾迷阵”</h2>
+          <p>
+            1930年8月反围剿期间，吉安县儿童团发明“草木灰烟雾阵”。在红军转移路线两侧点燃湿稻草堆，制造绵延3公里的烟雾带。同时敲击铁桶模仿枪声，成功迷惑敌军火力方向，掩护红三军团5000余人安全转移。
+          </p>
+          <a href="http://ja.jxnews.com.cn/system/2020/08/11/019304507.shtml" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-education">
+        <div class="timeline-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年9月</span>
+          <h2>鄂豫皖“列宁室”辩论会</h2>
+          <p>
+            1930年9月，黄安县七里坪列宁小学设立儿童团“列宁室”，每周举办时事辩论。9月12日专题辩论“革命成功后儿童要做什么”，13岁辩手戴克敏提出：“要造会耕田的铁牛，建能防病的医院”，其发言稿被《鄂豫皖苏维埃报》头版刊登，引发苏区儿童理想教育热潮。
+          </p>
+          <a href="https://www.hbdsw.org.cn/dsyw/2023-08-30/1269.html" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-support">
+        <div class="timeline-icon">
+          <i class="fas fa-truck"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年11月</span>
+          <h2>莲花县儿童团“火线弹药接力”</h2>
+          <p>
+            1930年11月，反围剿战斗中，莲花县儿童局书记朱云谦组织80名团员建立5公里运输线。采用“竹杠抬箱+棉絮防震”方式运送弹药，夜间以萤火虫罐为信号接力传递。三日内向前线输送子弹30箱、手榴弹500枚，零破损零暴露:cite[7]。
+          </p>
+          <a href="http://article.netor.cn/article/memtext_101725.html" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年11月</span>
+          <h2>中央儿童局成立</h2>
+          <p>
+            1930年11月，共青团中央在江西瑞金正式设立“苏区中央儿童局”，曾镜冰任首任局长，颁布《劳动童子团章程》，统一儿童团名称、纲领和训练标准。
+          </p>
+          <a href="#" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年11月</span>
+          <h2>全国苏区儿童团总人数突破5万</h2>
+          <p>
+            至1930年11月，全国各苏区的共产主义儿童团团员总数已突破5万人，建立了从村、乡、县到特区的四级组织体系，成为苏区社会中一支重要的革命力量。
+          </p>
+          <a href="#" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-education">
+        <div class="timeline-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年12月</span>
+          <h2>共产儿童团统一命名与列宁小学普及</h2>
+          <p>
+            1930年12月，共青团五届三中全会决议将“劳动童子团”更名为“共产儿童团”，标志为红领带，口号“时刻准备着”。同步推动教育革命：创办列宁小学实行免费义务教育（至1934年赣闽粤三省建校3052所，近9万儿童入学）；编演《四季游春》等革命歌曲（原曲填新词：“春天到了万物皆发青，来了新四军救我们老百姓……”），实现意识形态渗透。
+          </p>
+          <a href="https://baike.baidu.com/item/%E5%8A%B3%E5%8A%A8%E7%AB%A5%E5%AD%90%E5%9B%A2" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <div class="timeline-item category-education">
+        <div class="timeline-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年冬</span>
+          <h2>夜校识字班与扫盲运动</h2>
+          <p>
+            1930 年冬，儿童团在共青团领导下开办夜校识字班，利用农闲时间组织青壮年农民学习。例如在闽西苏区，儿童团员担任 “小先生”，用树枝在地上书写 “苏维埃”“红军” 等生字，帮助群众扫除文盲。据《红色中华》报道，仅龙岩县就有 2000 余名儿童参与扫盲，带动全县文盲率下降 40%。
+          </p>
+          <a href="https://baike.baidu.com/item/%E5%8A%B3%E5%8A%A8%E7%AB%A5%E5%AD%90%E5%9B%A2" class="btn" target="_blank">查看详情</a>
+        </div>
+      </div>
+
+      <!--  -->
+      <div class="timeline-item category-organization">
+        <div class="timeline-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="timeline-content">
+          <span class="date">1930年12月</span>
+          <h2>劳动童子团更名共产儿童团</h2>
+          <p>
+            1930年12月，根据共青团决议，各苏区“劳动童子团”统一改称“共产儿童团”，标志性质转向共产主义教育。
+          </p>
+          <a class="btn" target="_blank" href="https://www.jgsgmbwg.com/" >查看详情</a>
+        </div>
+      </div>
+
+      <!-- 时间轴底部箭头 -->
+      <div class="timeline-end-arrow"></div>
+      
+      <!-- 清除浮动 -->
+      <div style="clear: both;"></div>
+    </div>
+  </div>
+
+  <!-- 悬浮按钮 -->
+  <div class="scroll-to-top" id="scrollToTop">
+    <i class="fas fa-arrow-up"></i>
+  </div>
+  <div class="scroll-to-bottom" id="scrollToBottom">
+    <i class="fas fa-arrow-down"></i>
+  </div>
+
+  <!-- 底部区域 -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">苏区共产主义儿童团组织史料智能数字数据库</div>
+      <p>致力于收集、整理和研究1927-1930年间苏区儿童团历史资料</p>
+      
+      <div class="footer-links">
+        <a href="#"><i class="fas fa-book"></i> 历史资料</a>
+        <a href="links/suqv_map.html"><i class="fas fa-landmark"></i> 分布地图</a>
+        <a href="links/sitemap.html"><i class="fas fa-sitemap"></i> 组织架构</a>
+        <a href="#"><i class="fas fa-database"></i> 数据库</a>
+      </div>
+      
+      <div class="copyright">
+        © 2025 南京大学破茧井冈山社会实践团队 | 传承红色基因 弘扬革命精神<br>
+        联系我们：<a href="mailto:contact@example.com">邮箱地址</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 回到顶部功能
+    document.getElementById('scrollToTop').addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    // 滚动到底部功能
+    document.getElementById('scrollToBottom').addEventListener('click', function() {
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: 'smooth'
+      });
+    });
+    
+    // 在滚动时显示
+    window.addEventListener('scroll', function() {
+      const scrollBtnTop = document.getElementById('scrollToTop');
+      const scrollBtnBottom = document.getElementById('scrollToBottom');
+      // 当页面滚动超过500px时显示回到顶部按钮
+      if (window.scrollY > 500) {
+        scrollBtnTop.style.display = 'flex';
+      } else {
+        scrollBtnTop.style.display = 'none';
+      }
+      scrollBtnBottom.style.display = 'flex';
+    });
+    
+    // 初始化悬浮按钮
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('scrollToBottom').style.display = 'flex';
+      document.getElementById('scrollToTop').style.display = 
+        window.scrollY > 500 ? 'flex' : 'none';
+    });
+
+    // 排列时间轴项目（左右交替）
+    function arrangeTimelineItems() {
+      const timeline = document.getElementById('timeline');
+      const visibleItems = Array.from(document.querySelectorAll('.timeline-item:not([style*="display: none"]'));
+      
+      // 移除所有左右位置类
+      visibleItems.forEach(item => {
+        item.classList.remove('left', 'right');
+      });
+      
+      // 重新排列可见项目
+      visibleItems.forEach((item, index) => {
+        if (index % 2 === 0) {
+          item.classList.add('left');
+        } else {
+          item.classList.add('right');
+        }
+      });
+    }
+    // 更新搜索结果计数
+    function updateResultsCount() {
+      const visibleItems = document.querySelectorAll('.timeline-item:not([style*="display: none"])');
+      const resultsCount = document.getElementById('resultsCount');
+      const noResults = document.getElementById('noResults');
+      
+      if (visibleItems.length === 0) {
+        noResults.style.display = 'block';
+        resultsCount.style.display = 'none';
+      } else {
+        noResults.style.display = 'none';
+        resultsCount.style.display = 'block';
+        resultsCount.textContent = `找到 ${visibleItems.length} 个相关事件`;
+      }
+    }
+
+    // 滚动显示动画
+    function checkTimelineItems() {
+      const items = document.querySelectorAll('.timeline-item');
+      const triggerBottom = window.innerHeight * 0.8;
+      
+      items.forEach(item => {
+        const itemTop = item.getBoundingClientRect().top;
+        
+        if (itemTop < triggerBottom) {
+          item.classList.add('visible');
+        }
+      });
+    }
+    
+    // 初始检查
+    checkTimelineItems();
+    
+    // 滚动时检查
+    window.addEventListener('scroll', checkTimelineItems);
+    
+    // 分类筛选功能
+    const categoryItems = document.querySelectorAll('.category-item[data-category]');
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    
+    categoryItems.forEach(item => {
+      item.addEventListener('click', function() {
+        // 移除所有active类
+        categoryItems.forEach(i => i.classList.remove('active'));
+        // 添加active类到当前项
+        this.classList.add('active');
+        
+        const category = this.dataset.category;
+        
+        timelineItems.forEach(timelineItem => {
+          if (category === 'all') {
+            timelineItem.style.display = 'block';
+          } else {
+            if (timelineItem.classList.contains(`category-${category}`)) {
+              timelineItem.style.display = 'block';
+            } else {
+              timelineItem.style.display = 'none';
+            }
+          }
+        });
+        // 重新排列时间轴项目
+        arrangeTimelineItems();
+        // 更新搜索结果计数
+        updateResultsCount();
+        // 触发滚动事件以显示新项目
+        setTimeout(checkTimelineItems, 100);
+
+      });
+    });
+    
+    // 搜索功能
+    const searchInput = document.getElementById('searchInput');
+    const searchButton = document.getElementById('searchButton');
+    const resetSearch = document.getElementById('resetSearch');
+
+    function performSearch() {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      
+      //if (!searchTerm) {
+      //  timelineItems.forEach(item => item.style.display = 'block');
+      //  return;
+      //}
+      
+      timelineItems.forEach(item => {
+        const title = item.querySelector('h2').textContent.toLowerCase();
+        const content = item.querySelector('p').textContent.toLowerCase();
+        
+        if (searchTerm === '' ||title.includes(searchTerm) || content.includes(searchTerm)) {
+          item.style.display = 'block';
+          item.classList.add('animated');
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      // 重新排列时间轴项目
+      setTimeout(arrangeTimelineItems, 50);
+      // 更新搜索结果计数
+      updateResultsCount();
+      // 触发滚动事件以显示新项目
+      setTimeout(checkTimelineItems, 100);
+    }
+
+    // 重置搜索
+    resetSearch.addEventListener('click', function(e) {
+      e.preventDefault();
+      searchInput.value = '';
+      categoryItems[0].click(); // 点击"全部事件"
+      performSearch();
+    });
+    
+    searchButton.addEventListener('click', performSearch);
+    searchInput.addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+    
+    // 初始显示所有项目
+    window.addEventListener('load', function() {
+      // 初始排列时间轴项目
+      arrangeTimelineItems();
+
+      timelineItems.forEach(item => {
+        item.classList.add('animated');
+      });
+    });
+  </script>
+</body>
+</html>
